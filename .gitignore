@@ -18,3 +18,7 @@ venv/
 
 # Office lock files
 ~$*
+
+# Downloaded archives (extracted contents are kept) and partial downloads
+data/raw/**/*.zip
+*.part
