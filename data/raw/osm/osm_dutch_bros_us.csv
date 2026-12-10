@@ -1,0 +1,809 @@
+@id,@lat,@lon,name,addr:housenumber,addr:street,addr:city,addr:state,addr:postcode
+1884902904,42.3665982,-122.9113698,Dutch Bros. Coffee,832,South Front Street,Central Point,OR,97502
+1892708076,42.3786197,-122.9089891,Dutch Bros. Coffee,1065,East Pine Street,Central Point,OR,97502
+1948095180,39.7496347,-122.2020336,Dutch Bros. Coffee,904,Newville Road,,CA,95963
+1991851747,44.9014376,-123.0393176,Dutch Bros. Coffee,3794,Commercial Street Southeast,Salem,OR,97302
+2259745467,44.2906650,-121.5454470,Dutch Bros. Coffee,482,East Hood Avenue,Sisters,OR,97759
+2287608740,42.4217221,-122.8529352,Dutch Bros. Coffee,7251,Crater Lake Highway,White City,OR,97503
+2309094420,42.4238868,-123.3394909,Dutch Bros. Coffee,638,Redwood Highway,Grants Pass,OR,97527
+2348609999,42.3512498,-122.8553814,Dutch Bros. Coffee,2310,Crater Lake Avenue,Medford,OR,97504
+2588098686,38.5405040,-121.7385765,Dutch Bros. Coffee,980,West Olive Drive,Davis,CA,95616
+2589528356,42.3126430,-122.8895057,Dutch Bros. Coffee,1227,Stewart Road,Medford,OR,97501
+2592312572,42.3732955,-122.8562787,Dutch Bros. Coffee,3811,Crater Lake Highway,Medford,OR,97504
+3562373945,39.7719615,-105.0818652,Dutch Bros. Coffee,3955,Wadsworth Boulevard,Wheat Ridge,CO,80033
+3590902606,33.1200166,-96.8021758,Dutch Bros. Coffee,9272,Lebanon Road,Frisco,TX,75035
+3591036450,36.7938105,-119.7285447,Dutch Bros. Coffee,4982,East Ashlan Avenue,Fresno,CA,93726
+4054273926,44.0240597,-116.9400749,Dutch Bros. Coffee,170,East Lane,Ontario,OR,97914
+4131559810,42.4383008,-123.3119281,Dutch Bros. Coffee,903,Northeast D Street,Grants Pass,OR,97526
+4386493786,42.4361655,-123.2975820,Dutch Bros. Coffee,251,Northeast Agness Avenue,Grants Pass,OR,97526
+4443839304,46.7231556,-122.9699010,Dutch Bros. Coffee,512,Harrison Avenue,Centralia,WA,98531
+4604665371,38.4955170,-121.4505614,Dutch Bros. Coffee,4750,Florin Road,Sacramento,CA,95823
+4749772721,39.7638836,-121.6204046,Dutch Bros. Coffee,6901,Skyway,Paradise,CA,95969
+5205125193,46.7368809,-117.0017660,Dutch Bros. Coffee,321,North Main Street,Moscow,ID,83843
+5225688155,47.1324441,-119.2780300,Dutch Bros. Coffee,121,N. Stratford,Moses Lake,WA,98837
+5255326852,43.2308655,-123.3503189,Dutch Bros. Coffee,1731,Northeast Stephens Street,Roseburg,OR,97470
+5256822636,45.4983968,-122.9084462,Dutch Bros. Coffee,2991,Southeast 73rd Avenue,Hillsboro,OR,97123
+5351890858,38.3536826,-121.9757737,Dutch Bros. Coffee,101,Peabody Road,Vacaville,CA,95687
+5481961437,46.5853234,-120.5957222,Dutch Bros. Coffee,6520,West Nob Hill Road,Yakima,WA,98908
+5487554600,34.6896548,-82.8250865,Dutch Bros. Coffee,118,Pinnacle Street,Clemson,SC,29631
+5691565678,35.0905131,-106.5155301,Dutch Bros. Coffee,1105,Juan Tabo Boulevard Northeast1,,,
+6150846054,45.5710353,-122.6137693,Dutch Bros. Coffee,4721,Northeast Columbia Boulevard,Portland,OR,97218
+6269418591,29.8040186,-94.9811515,Dutch Bros. Coffee,7100,Garth Road,Baytown,TX,77521-9515
+6355786545,38.6648220,-121.3428702,Dutch Bros. Coffee,5245,Auburn Boulevard,Sacramento,CA,95841
+6399823279,33.2168171,-117.2276065,Dutch Bros. Coffee,1025,East Bobier Drive,Vista,CA,92084
+6708934993,46.5734707,-120.4888777,Dutch Bros. Coffee,2105,South 1st Street,Yakima,WA,98903
+6933997106,47.9072361,-122.2329190,Dutch Bros. Coffee,,,,,
+7194251476,39.1722563,-119.7487000,Dutch Bros. Coffee,1675,East William Street,Carson City,NV,89701
+7221013622,44.2578014,-121.1799414,Dutch Bros. Coffee,1990,South Highway 97,Redmond,OR,97756
+7253699159,42.2242169,-121.7813419,Dutch Bros. Coffee,201,South 6th Street,Klamath Falls,OR,97603
+7254698022,45.3494244,-122.6533058,Dutch Bros Coffee,1865,Blankenship Road,West Linn,OR,97068
+7259130594,44.3981656,-122.7371420,Dutch Bros. Coffee,540,Main Street,Sweet Home,OR,97386
+7295613542,38.4680184,-121.8229906,Dutch Bros. Coffee,2375,North First Street,Dixon,CA,95620
+7579900683,38.6777254,-121.7833543,Dutch Bros. Coffee,,,,,
+7688793422,45.5797544,-122.5751306,Dutch Bros. Coffee,8169,Northeast Air Cargo Road,Portland,OR,97218
+7952724972,40.1753135,-105.1027370,Dutch Bros. Coffee,933,Main Street,Longmont,CO,80501
+8090001379,45.3973416,-122.2561885,Dutch Bros. Coffee,39625,Proctor Boulevard,Sandy,OR,97055
+8379896195,44.9950765,-123.0269981,Dutch Bros. Coffee,4915,River Road North,Keizer,OR,97303
+8664672297,37.0855573,-113.5564874,Dutch Bros. Coffee,1382,South River Road,Saint George,UT,84790
+8672371890,43.6154642,-116.2035095,Dutch Bros. Coffee,777,West Main Street,Boise,ID,83702
+8822795316,38.6442309,-121.4759121,Dutch Bros. Coffee,4130,Northgate Boulevard,Sacramento,CA,95834
+8840340495,45.7804272,-122.5533067,Dutch Bros. Coffee,1505,West Main Street,Battle Ground,WA,98601
+8851282060,44.9246231,-123.3158170,Dutch Bros. Coffee,515,Southeast Jefferson Street,Dallas,OR,97338
+8853305956,43.4681503,-111.9802013,Dutch Bros. Coffee,2703,East Sunnyside Road,Ammon,ID,83406
+9048780017,39.4094248,-104.8603240,Dutch Bros. Coffee,248,Metzler Drive,Castle Rock,CO,80108
+9061708873,33.9874040,-81.2428023,Dutch Bros. Coffee,308,Columbia Avenue,Lexington,SC,29072
+9100031911,44.9684026,-123.0280331,Dutch Bros. Coffee,2822,Broadway Street Northeast,Salem,OR,97303
+9291726001,33.9757116,-117.5737961,Dutch Bros. Coffee,13322,Limonite Avenue,Eastvale,CA,92880
+9354390277,47.7652121,-117.4066181,Dutch Bros. Coffee,11921,North Division Street,Spokane,WA,99218
+9385166272,32.9622541,-96.7486164,Dutch Bros. Coffee,815,West Arapaho Road,Richardson,TX,75080
+9653181130,35.6578869,-105.9875198,Dutch Bros Coffee (planned),,,,,
+9765439670,43.6335063,-116.3549573,Dutch Bros. Coffee,3117,East Ustick Road,Meridian,ID,83646
+9795703539,39.6740836,-104.7933060,Dutch Bros. Coffee,16705,East Iliff Avenue,Aurora,CO,80013
+9842973391,48.0631393,-122.1772030,Dutch Bros. Coffee,1253,State Avenue,Marysville,WA,98270
+9867207584,42.4413425,-123.3259813,Dutch Brothers walk in with ice cream,332,Northwest 6th Street,Grants Pass,OR,97526
+9881800715,39.7397391,-104.8172580,Dutch Bros. Coffee,,,,,
+9920356692,45.3045616,-122.7654532,Dutch Bros. Coffee,29744,Southwest Town Center Loop West,Wilsonville,OR,97070
+9997788146,30.0764410,-95.6286653,Dutch Bros. Coffee,27657,TX 249 Business,Tomball,TX,77377
+10011718782,38.1150134,-121.3081131,Dutch Bros. Coffee,2602,Kettleman Lane,Lodi,CA,95242
+10067495458,38.3351699,-121.9524223,Dutch Bros. Coffee,3500,Alamo Drive,Vacaville,CA,95687
+10086019092,38.6143575,-121.5321061,Dutch Bros. Coffee,3341,West El Camino,Sacramento,CA,95833
+10086019096,38.7084276,-121.3134410,Dutch Bros. Coffee,7853,Lichen Drive,Citrus Heights,CA,95621
+10092496183,42.2498129,-121.7880244,Dutch Bros. Coffee,,,,,
+10172692356,38.8130371,-94.5078291,Dutch Bros Coffee,1733,E North Avenue,Belton,MO,64012
+10224800432,38.4557854,-121.8412901,Dutch Bros. Coffee,1115,Pitt School Road,Dixon,CA,95620
+10553334934,45.1506728,-122.8752414,Dutch Bros. Coffee,2720,Newberg Highway,Woodburn,OR,97071
+10595409917,46.2709825,-119.2841260,Dutch Bros. Coffee,490,Wellsian Way,Richland,WA,99352
+10652070298,39.9144894,-104.9683040,Dutch Bros. Coffee,1571,East 120th Avenue,Northglenn,CO,80241
+10727039526,40.4020627,-105.0734817,Dutch Bros. Coffee,975,North Lincoln Avenue,Loveland,CO,80537
+10731785819,38.6540481,-121.5259386,Dutch Bros. Coffee,4481,East Commerce Way,Sacramento,CA,95834
+10809897792,32.9414518,-97.0687396,Dutch Bros. Coffee,801,East Northwest Highway,Grapevine,TX,76051
+10969861777,44.2189139,-123.2044592,Dutch Bros. Coffee,500,Ivy Street,Junction City,OR,97448
+10992973953,44.5615660,-123.2792410,Dutch Bros. Coffee,661,Southwest 26th Street,Corvallis,OR,97331
+11026452958,46.1851620,-119.1790339,Dutch Bros. Coffee,4305,West 27th Place,kennewick,WA,99338
+11096750230,42.4205475,-123.3537749,Dutch Bros. Coffee,1620,Allen Creek Road,Grants Pass,OR,97527
+11103498928,38.7042959,-121.3623669,Dutch Bros. Coffee,4341,Antelope Road,Antelope,CA,95843
+11124336312,38.5903989,-121.5510766,Dutch Bros. Coffee,764,Ikea Court,West Sacramento,CA,95605
+11181687117,38.3931453,-121.4161820,Dutch Bros. Coffee,10065,Bruceville Road,Elk Grove,CA,95757
+11186667863,45.6687662,-118.7987590,Dutch Bros. Coffee,1114,Southwest Court Avenue,Pendleton,OR,97801
+11220520398,36.2956351,-86.6996674,Dutch Bros. Coffee,1713,Gallatin Pike North,Madison,TN,37115
+11239995822,40.9053090,-124.0794396,Dutch Bros. Coffee,5232,Mad River Parkway,Arcata,CA,95521
+11253975933,46.2201426,-119.7871472,Dutch Bros. Coffee,119,Merlot Drive,Prosser,WA,99350
+11268255723,47.5153476,-122.6308479,Dutch Bros. Coffee,3623,Bethel Road,Southeast Port Orchard,WA,98366
+11332299889,36.0077871,-84.2641282,Dutch Bros. Coffee,100,Tulsa Road,Oak Ridge,TN,37830
+11342805286,44.9872910,-122.9894525,Dutch Bros. Coffee,4612,Portland Road Northeast,Salem,OR,97305
+11359350467,31.9164935,-102.2882799,Dutch Bros. Coffee,4080,Faudree Road,Odessa,TX,79765
+11375352144,38.7415835,-121.1702049,Dutch Bros. Coffee,8663,Auburn Folsom Road,Granite Bay,CA,95746
+11460195429,32.3410163,-106.7747899,Dutch Bros. Coffee,3000,North Main Street,Las Cruces,NM,88001
+11464783880,45.5189588,-122.4960358,Dutch Bros. Coffee,16222,Southeast Stark Street,Gresham,OR,97233
+11467334941,38.0054738,-121.7490069,Dutch Bros. Coffee,1092,Main Street,Oakley,CA,95461
+11470812423,44.5678780,-123.2605830,Dutch Bros. Coffee,425,Northwest Harrison Boulevard,Corvallis,OR,97330
+11512131381,36.0951108,-115.2084337,Dutch Bros. Coffee,5211,South Decatur Boulevard,Las Vegas,NV,89118
+11649928189,44.6311610,-123.0701577,Dutch Bros. Coffee,2840,Santiam Highway Southeast,Albany,OR,97322
+11705131752,36.3232521,-119.3500791,Dutch Bros. Coffee,,,,,
+11805903068,28.3139854,-81.6687426,Dutch Bros. Coffee,49782,Highway 27,Davenport,FL,33897
+11812243921,35.3920050,-97.5295391,Dutch Bros. Coffee,7416,South Western Avenue,Oklahoma City,OK,73139
+11860470659,43.6104710,-116.5913960,Dutch Bros. Coffee,16377,North Marketplace Boulevard,Nampa,ID,83651
+11866857229,37.7321502,-84.2817840,Dutch Bros. Coffee,847,Eastern Bypass,Richmond,KY,40475
+11898784778,33.9421251,-83.4427871,Dutch Bros. Coffee,3131,Atlanta Highway,Athens,,30606
+11904483514,34.6753153,-118.1537987,Dutch Bros. Coffee,1263,W Avenue K,Lancaster,CA,93534
+11918234469,39.1417388,-121.6157038,Dutch Bros,411,Alturas Street,Yuba City,CA,95991
+11948909733,38.8059547,-104.7579533,Dutch Bros. Coffee,1826,South Academy Boulevard,Colorado Springs,,80910
+11959239763,29.5209352,-98.6019852,Dutch Bros. Coffee,8658,Huebner Road,San Antonio,TX,78240
+11959273178,29.5123600,-98.4658600,Dutch Bros. Coffee,8222,Broadway Road,San Antonio,TX,78209
+11959273185,29.5487289,-98.3737579,Dutch Bros. Coffee,12067,OConnor Road,San Antonio,TX,78233
+11959273232,29.4896200,-98.4435600,Dutch Bros. Coffee,1255,Austin Highway,San Antonio,TX,78209
+11959273299,29.4353702,-98.6959751,Dutch Bros. Coffee,10318,Potranco Road,San Antonio,TX,78251
+11959273303,29.5038719,-98.6992857,Dutch Bros. Coffee,7038,West 1604 North,San Antonio,TX,78254
+11970946130,33.0770350,-96.8922050,Dutch Bros. Coffee,4842,Main Street,The Colony,TX,75056
+11974193620,40.9218633,-111.8832091,Dutch Bros. Coffee,250,West Parrish Lane,Centerville,UT,84014
+11974193644,40.6085235,-111.8725717,Dutch Bros. Coffee,7856,South 700 East,Sandy,UT,84070
+11979617702,36.8091700,-114.0649900,Dutch Bros. Coffee,331,North Sandhill Boulevard,Mesquite,NV,89027
+11980095287,45.8626230,-119.2901209,Dutch Bros. Coffee,660,North First Street,Hermiston,OR,97838
+11980533023,32.6059942,-97.4088493,Dutch Bros. Coffee,5501,McPherson Boulevard,Fort Worth,TX,76123
+11980533055,32.6486979,-97.3616324,Dutch Bros. Coffee,3007,Altamesa Boulevard,South Fort Worth,TX,76133
+11980538269,32.8152746,-97.4218132,Dutch Bros. Coffee,6113,Azle Avenue,Lake Worth,TX,76135
+11980538291,32.7315100,-97.3690200,Dutch Bros. Coffee,3501,Locke Avenue,Fort Worth,TX,76107
+11981731032,33.1745455,-96.5101284,Dutch Bros. Coffee,603,West Princeton Drive,Princeton,TX,75407
+11981731044,33.2180597,-96.6632097,Dutch Bros. Coffee,3850,West University Drive,McKinney,TX,75071
+11992987832,39.5056970,-121.5476281,Dutch Bros. Coffee,,,,,
+12000305538,36.8381843,-119.8078254,Dutch Bros. Coffee,706,West Herndon Avenue,Fresno,CA,93650
+12011858784,36.8367968,-119.8620334,Dutch Bros. Coffee,6770,North Brawley Avenue,Fresno,CA,93711
+12026201206,35.3847626,-96.9236590,Dutch Bros. Coffee,,,,,
+12038539764,35.0727687,-106.5366761,Dutch Bros. Coffee,10001,Central Avenue Northeast,Albuquerque,NM,87123
+12043022989,36.8463252,-119.7290959,Dutch Bros. Coffee,865,North Willow Avenue,Clovis,CA,93611
+12088060932,36.1444605,-95.9407371,Dutch Bros. Coffee,1244,South Harvard Avenue East,Tulsa,OK,74104
+12113226916,34.0804705,-117.8903451,Dutch Bros. Coffee,,,,,
+12113826411,28.5959521,-81.3077303,Dutch Bros. Coffee,116,Semoran Boulevard,Winter Park,FL,32792
+12143272076,32.3062057,-95.2706636,Dutch Bros. Coffee,,,,,
+12250604091,32.0382851,-102.0855961,Dutch Bros. Coffee,4102,North Big Spring Street,Midland,TX,79705
+12271848272,36.3241507,-119.3136134,Dutch Bros. Coffee,,,,,
+12358819254,36.3625760,-86.4474262,Dutch Bros. Coffee,,,,,
+12379378244,33.0631678,-112.0485776,Dutch Bros. Coffee,,,,,
+12380991281,32.7001634,-114.6250717,Dutch Bros. Coffee,1512,South 4th Avenue,Yuma,AZ,85364
+12461136297,36.2064288,-86.7806359,Dutch Bros. Coffee,310,West Trinity Lane,Nashville,TN,37207
+12466355357,33.1916241,-117.3610466,Dutch Bros. Coffee,1700,Oceanside Boulevard,Oceanside,CA,92054
+12492667333,38.4756435,-121.4190264,Dutch Bros. Coffee,,,,,
+12525244138,46.2738125,-119.3720184,Dutch Bros. Coffee,,,,,
+12569811356,35.1066596,-114.5975397,Dutch Bros. Coffee,,,,,
+12586067760,38.9393516,-104.6776149,Dutch Bros. Coffee,8080,Chardonnay Grove,Colorado Springs,CO,80927
+12606141791,38.5589743,-121.2416041,Dutch Bros. Coffee,,,,,
+12617690769,36.9227650,-119.7986394,Dutch Bros. Coffee,,,,,
+12619890425,38.5637284,-121.3808669,Dutch Bros. Coffee,8720,La Riviera Dr.,Sacramento,CA,96826
+12714671307,33.0108285,-96.9664835,Dutch Bros. Coffee,744,Hebron Parkway,,,
+12790627814,38.5288224,-121.4447699,Dutch Bros. Coffee,,,,,
+12803358644,38.9527682,-94.6662223,Dutch Bros. Coffee,9721,Metcalf Avenue,Overland Park,KS,66212
+12833607233,30.3013564,-97.6620305,Dutch Bros. Coffee,6216,Ed Bluestein Boulevard,Austin,TX,78724
+12872083929,33.2199718,-111.6364094,Dutch Bros. Coffee,20710,East Riggs Road,Queen Creek,AZ,85142
+12903985830,39.1470140,-121.5867153,Dutch Bros. Coffee,,,,,
+12953271542,47.4679497,-120.3351201,Dutch Bros. Coffee,106,Easy Way,Wenatchee,WA,98801
+12955257287,44.5184507,-122.9009392,Dutch Bros. Coffee,,,,,
+12955257297,44.5317867,-122.9068232,Dutch Bros. Coffee,,,,,
+12964534966,40.5609296,-111.9241419,Dutch Bros. Coffee,,,,,
+12981454587,40.1230441,-111.6509466,Dutch Bros. Coffee,193,East 1000 North Street,Spanish Fork,UT,84660
+13020258683,33.3659452,-111.6008079,Dutch Bros. Coffee,2709,South Signal Butte Road,Mesa,AZ,85209
+13020295515,33.3882907,-111.6159031,Dutch Bros. Coffee,1448,South Crismon Road,Mesa,AZ,85209
+13030803648,33.9188325,-117.4485039,Dutch Bros. Coffee,,,,,
+13031968262,40.0008403,-105.0333205,Dutch Bros. Coffee,640,Commons Drive,Erie,CO,80516
+13058855954,39.9292044,-122.1971244,Dutch Bros. Coffee,,,,,
+13169236517,36.9802569,-86.4670373,Dutch Bros. Coffee,1854,Russellville Road,Bowling Green,KY,42101
+13186137778,31.0599638,-97.6619254,Dutch Bros. Coffee,,,,,
+13287942761,34.0163375,-84.1911349,Dutch Bros. Coffee,9650,Medlock Bridge Road,,,
+13302017755,29.9201685,-95.6072431,Dutch Bros. Coffee,12901,FM 1960 Rd W,Houston,TX,77065
+13316677541,31.5266374,-97.1619725,Dutch Bros. Coffee,301,South Valley Mills Drive,Waco,TX,76710
+13333073539,33.9349597,-117.4546265,Dutch Bros. Coffee,,,,,
+13345258781,33.1778572,-96.8855120,Dutch Bros. Coffee,2821,Eldorado Parkway,,,
+13362852020,32.4601358,-86.4202766,Dutch Bros. Coffee,1874,East Main Street,Prattville,AL,36066
+13364369602,38.8533581,-94.8055116,Dutch Bros. Coffee,15170,South Mahaffie Street,,,66062
+13368724865,38.6487723,-121.3281593,Dutch Bros. Coffee,,,,,
+13384650141,27.9170679,-82.7640209,Dutch Bros. Coffee,2250,East Bay Drive,Largo,FL,33771
+13386115317,38.1446440,-122.2344026,Dutch Bros. Coffee,,,,,
+13398740849,38.2438366,-104.6626930,Dutch Bros. Coffee,,,,,
+13414540071,29.1701949,-81.0395512,Dutch Bros. Coffee,,,,,
+13414963446,32.7685305,-96.6273254,Dutch Bros. Coffee,105,Commerce Way,Mesquite,TX,75149
+13429240216,29.9370653,-95.2667708,Dutch Bros. Coffee,,,,,
+13433667877,32.0687109,-96.5083109,Dutch Bros. Coffee,3840,West State Highway 31,Corsicana,TX,75110
+13482951508,39.7900990,-121.8923101,Dutch Bros. Coffee,,,,,
+13522085786,38.8395433,-104.8594061,Dutch Bros. Coffee,624,South 21st Street,Colorado Springs,CO,80904
+13537512656,38.4924725,-121.5208330,Dutch Bros. Coffee,,,,,
+13625733402,38.4935295,-121.5055985,Dutch Bros. Coffee,,,,,
+13648813337,40.4186705,-104.6911334,Dutch Bros. Coffee,,,,,
+13650305768,35.4744547,-120.6548659,Dutch Bros. Coffee,,,,,
+13703841177,33.1729074,-96.6357242,Dutch Bros. Coffee,1605,Eldorado Parkway,,,
+13706003427,40.1375405,-88.2444324,Dutch Bros. Coffee,1813,North Neil Street,Champaign,IL,61820
+13732649354,38.8839368,-121.2933132,Dutch Bros. Coffee,,,,,
+13734767041,37.7353042,-87.1205102,Dutch Bros. Coffee,3750,Frederica Street,Owensboro,KY,42301
+13759203054,32.5838995,-85.4895615,Dutch Bros. Coffee,1105,South College Street,,,
+13775803780,32.5285076,-94.7760054,Dutch Bros. Coffee,,,,,
+13778566673,41.4679978,-87.0298137,Dutch Bros. Coffee,2510,Laporte Avenue,,,46383
+13794841969,33.1159872,-96.6996587,Dutch Bros. Coffee,1306,West Exchange Parkway,,,
+13826381406,40.4889861,-88.9551667,Dutch Bros. Coffee,502,IAA Drive,Bloomington,IL,
+13835105597,28.1933728,-82.5071158,Dutch Bros. Coffee,,,,,
+13876577007,38.0249468,-84.5373051,Dutch Bros. Coffee,2084,Harrodsburg Road,Lexington,KY,40503
+13876804679,37.1820456,-93.3573466,Dutch Bros. Coffee,,,,,
+13898921898,35.9068498,-83.8340463,Dutch Bros. Coffee,,,,,
+13900215752,43.8609097,-116.5009695,Dutch Bros. Coffee,,,,,
+13916592977,36.5461373,-119.3954377,Dutch Bros. Coffee,,,,,
+13926485083,32.3901730,-93.8136844,Dutch Bros. Coffee,9501,Mansfield Road,Shreveport,LA,71118
+13932126760,45.9338989,-118.3879629,Dutch Bros. Coffee,164,South Columbia Street,Milton-Freewater,OR,97862-1037
+13957784502,29.6048028,-82.3688401,Dutch Bros. Coffee,3315,Southwest Williston Road,,,32608
+13958587005,28.1859296,-80.6714065,Dutch Bros. Coffee,4735,North Wickham Road,Melbourne,FL,32935
+13973636828,33.4679927,-112.5038308,Dutch Bros. Coffee,1775,North Verrado Way,Buckeye,AZ,85396
+13987074580,37.3607864,-120.6045207,Dutch Bros. Coffee,1153,Bellevue Road,Atwater,CA,95301
+13990982843,33.7162120,-117.9705630,Dutch Bros. Coffee,9067,Warner Avenue,Fountain Valley,CA,92708
+13991185531,35.9331343,-84.0197116,Dutch Bros. Coffee,6703,Kingston Pike,Knoxville,TN,37919
+13994024415,33.4496555,-112.2745319,Dutch Bros. Coffee,9965,West Van Buren Street,Tolleson,AZ,85353
+14011293657,36.0947344,-79.8151663,Dutch Bros. Coffee,1405,Sunset Drive,,,
+14018994504,39.0397609,-84.2338498,Dutch Bros. Coffee,1350,West Ohio Pike,Amelia,OH,45102
+14024876081,38.7733741,-93.7340157,Dutch Bros. Coffee,,,,,
+14040727921,38.5811396,-92.1989837,Dutch Bros. Coffee,,,,,
+14079369399,39.1255331,-121.5768140,Dutch Bros. Coffee,1088,North Beale Road,Marysville,CA,95901
+14104419301,30.1633300,-97.7867100,Dutch Bros. Coffee,9301,South Interstate 35,Austin,TX,78744
+14104420201,30.1759573,-97.8220378,Dutch Bros. Coffee,9605,Menchaca Road,Austin,TX,78748
+14107719479,30.5329427,-87.2797904,Dutch Bros. Coffee,,,,,
+14123878427,29.9788251,-95.1662701,Dutch Bros. Coffee,,,,,
+14135227720,28.0785372,-80.6745541,Dutch Bros. Coffee,3195,West New Haven Avenue,Melbourne,FL,32904
+14136365168,38.1283334,-121.2599923,Dutch Bros. Coffee,,,,,
+14174193426,30.5369282,-97.8176936,Dutch Bros. Coffee,1224,East New Hope Drive,Cedar Park,TX,78613
+14210729237,29.9954046,-95.4839459,Dutch Bros. Coffee,,,,,
+14225716428,40.4151367,-111.7730496,Dutch Bros. Coffee,4773,West Cedar Hills Drive,Cedar Hills,UT,84062
+14252701001,28.0036455,-81.7262458,Dutch Bros. Coffee,150,Cypress Gardens Boulevard,Winter Haven,FL,33880
+14278456233,30.0485637,-95.4301549,Dutch Bros. Coffee,,,,,
+14304886109,40.7321982,-89.6121806,Dutch Bros. Coffee,3624,North University Street,Peoria,IL,61604
+14339338701,33.9748814,-80.9568125,Dutch Bros. Coffee,,,,,
+14341911081,39.0240900,-94.2724539,Dutch Bros. Coffee,,Northwest R D Mize Road,Blue Springs,MO,64014
+14350172316,39.9454799,-104.9397360,Dutch Bros. Coffee,,,,,
+14364968906,32.3829800,-86.2443121,Dutch Bros. Coffee,3949B,Atlanta Highway,Montgomery,AL,36109
+14392321271,40.3993391,-104.7567489,Dutch Bros. Coffee,4704,24th Street,Greeley,CO,80634
+14399950526,39.1434198,-121.6558692,Dutch Bros. Coffee,1111,Harter Parkway,Yuba City,CA,95993
+14440677875,36.0520230,-119.0268984,Dutch Bros. Coffee,,,,,
+14456165093,27.7687466,-82.3340633,Dutch Bros. Coffee,14340,US 301,Wimauma,FL,33598
+14462509053,45.6852264,-122.6259351,Dutch Bros. Coffee,8704,Northeast Saint Johns Road,Vancouver,WA,98665
+39563062,45.5263733,-122.6609926,Dutch Bros. Coffee,430,Northeast Lloyd Boulevard,Portland,OR,97232
+40943888,45.5233464,-122.6936038,Dutch Bros. Coffee,2057,West Burnside Street,Portland,OR,97209
+42308111,39.1253067,-94.8229870,Dutch Bros. Coffee,1800,Prairie Crossing,Kansas City,KS,66109
+54929304,41.1241731,-112.0264136,Dutch Bros. Coffee,729,Main Street,Clearfield,UT,84015-3249
+56178905,39.7152854,-105.1338410,Dutch Bros. Coffee,45,Union Boulevard,Lakewood,CO,80228
+68295699,33.6112234,-112.1204599,Dutch Bros. Coffee,2828,West Thunderbird Road,Phoenix,AZ,85053
+85933051,36.8516196,-119.7741120,Dutch Bros. Coffee,,,,,
+109166703,32.9145934,-80.1061328,Dutch Bros. Coffee,5187,Ashley Phosphate Road,North Charleston,SC,29418
+139598317,46.0564614,-118.3465050,Dutch Bros. Coffee,630,South 9th Street,Walla Walla,WA,99362
+146986409,33.6403416,-112.0180223,Dutch Bros. Coffee,2961,East Bell Road,Phoenix,AZ,85032
+158972800,40.5632998,-122.2384112,Dutch Bros. Coffee,9477,Deschutes Road,Palo Cedro,CA,96073
+167246009,45.6588000,-122.5900151,Dutch Bros. Coffee,8100,Northeast Vancouver Mall Drive,Vancouver,WA,98661
+169287397,47.3544830,-122.3118317,Dutch Bros. Coffee,27525,Pacific Highway South,Federal Way,WA,98003
+178584371,33.5094889,-112.0742853,Dutch Bros. Coffee,4,West Camelback Road,Phoenix,AZ,85012
+195847761,38.8374448,-104.7940057,Dutch Bros. Coffee,1802,East Platte Avenue,Colorado Springs,CO,80909
+200655086,44.0454668,-123.0198851,Dutch Bros. Coffee,222,South 5th Street,Springfield,OR,97477
+202356273,40.2517102,-111.6581723,Dutch Bros. Coffee,1310,North University Avenue,Provo,UT,84604
+202760873,37.3196279,-120.4776137,Dutch Bros. Coffee,575,West Olive Avenue,Merced,CA,95348
+205580808,33.3045519,-112.0134766,Dutch Bros. Coffee,3215,East Chandler Boulevard,Phoenix,AZ,85048
+211226306,38.9469627,-104.8027675,Dutch Bros. Coffee,7970,North Academy Boulevard,Colorado Springs,CO,80920
+215326861,40.5752279,-105.1167650,Dutch Bros. Coffee,2140,West Elizabeth Street,Fort Collins,CO,80521
+224698928,40.5272791,-111.8827527,Dutch Bros. Coffee,267,East 12300 South,Draper,UT,84020
+230392615,47.0001954,-122.9084065,Dutch Bros. Coffee,5210,Capitol Boulevard South,Tumwater,WA,98501
+234370107,34.8692295,-82.3570735,Dutch Bros. Coffee,2407,East North Street,Greenville,SC,29615
+237830825,45.5811276,-122.4280323,Dutch Bros. Coffee,,,,,
+243008600,45.2111400,-123.1989478,Dutch Bros. Coffee,120,Northeast 5th Street,McMinnville,OR,97128
+264214482,43.6044501,-116.4150102,Dutch Bros. Coffee,1701,West Franklin Road,Meridian,ID,83642
+276871352,29.5000073,-98.5776244,Dutch Bros. Coffee,2023,Babcock Road,San Antonio,TX,78229
+283863396,44.0450081,-123.0611500,Dutch Bros. Coffee,2115,Franklin Boulevard,Eugene,OR,97403
+306006250,46.1460463,-122.9283375,Dutch Bros. Coffee,905,Ocean Beach Highway,Longview,WA,98632
+309850988,35.6523477,-97.4663939,Dutch Bros. Coffee,1000,East 2nd Street,Edmond,OK,73034
+311070511,38.8321266,-104.8195649,Dutch Bros. Coffee,301,East Colorado Avenue,Colorado Springs,CO,80903
+314943073,40.4795299,-104.9115088,Dutch Bros. Coffee,901,Main Street,Windsor,CO,80550
+324092431,35.2182243,-97.4597323,Dutch Bros. Coffee,,,,,
+324300665,45.2557477,-122.7053400,Dutch Bros. Coffee,1115,Southwest 1st Avenue,Canby,OR,97013
+328702749,45.5500098,-122.9045013,Dutch Bros. Coffee,7380,Northeast Imbrie Drive,Hillsboro,OR,97124
+332034503,45.5190736,-123.0043584,Dutch Bros. Coffee,1320,Southwest Oak Street,Hillsboro,OR,97123
+333211039,45.4868745,-122.7333053,Dutch Bros. Coffee,5482,Southwest Beaverton Hillsdale Highway,Portland,OR,97221
+339266954,38.1521040,-85.8368230,Dutch Bros. Coffee,6788,Dixie Highway,Louisville,KY,40258
+346056831,45.8588673,-122.8218938,Dutch Bros. Coffee,2274,Columbia Boulevard,Saint Helens,OR,97051
+351108376,45.4520297,-122.5794011,Dutch Bros. Coffee,9721,Southeast 82nd Avenue,Happy Valley,OR,97086
+352182156,45.3593324,-122.6049613,Dutch Bros. Coffee,1002,Main Street,Oregon City,OR,97045
+352717750,45.4554404,-122.7791953,Dutch Bros. Coffee,8940,Southwest Hall Boulevard,Tigard,OR,97223
+353015802,45.3809387,-122.7669953,Dutch Bros. Coffee,8675,Southwest Old Tualatin Sherwood Road,Tualatin,OR,97062
+353911824,45.5072009,-122.9616035,Dutch Bros. Coffee,2091,Southeast Tualatin Valley Highway,Hillsboro,OR,97123
+358792962,33.6381790,-112.3582553,Dutch Bros. Coffee,13855,West Bell Road,Surprise,AZ,85374
+366596606,47.6547342,-117.4184451,Dutch Bros. Coffee,410,West 2nd Avenue,Spokane,WA,99201
+368081843,43.3865763,-123.3361329,Dutch Bros. Coffee,115,Myrtle Street,Sutherlin,OR,97479
+368225613,45.6207042,-122.5647604,Dutch Bros. Coffee,10417,Southeast Mill Plain Boulevard,Vancouver,WA,98664
+368247207,45.5188215,-122.4703790,Dutch Bros. Coffee,18710,Southeast Stark Street,Portland,OR,97233
+368347703,45.3298327,-122.5705799,Dutch Bros. Coffee,19131,Beavercreek Road,Oregon City,OR,97045
+369031451,45.4354698,-122.7594041,Dutch Bros. Coffee,11744,Southwest Pacific Highway,Tigard,OR,97223
+369169645,45.5038826,-122.5229039,Dutch Bros. Coffee,13640,Southeast Division Street,Portland,OR,97236
+369178072,45.6932628,-122.6688472,Dutch Bros. Coffee,9913,Northeast Hazel Dell Avenue,Vancouver,WA,98685
+370801339,45.5057348,-122.4003350,Dutch Bros. Coffee,1239,Northeast Kane Drive,Gresham,OR,97030
+371034552,46.1448545,-122.8954248,Dutch Bros. Coffee,104,Kelso Drive,Kelso,WA,98626
+371832277,45.3515287,-122.5964957,Dutch Bros. Coffee,107,Molalla Avenue,Oregon City,OR,97045
+375494061,45.6418451,-122.5313418,Dutch Bros. Coffee,2610,Northeast 138th Avenue,Vancouver,WA,98682
+376553421,38.9045291,-121.0770064,Dutch Bros. Coffee,405,Grass Valley Highway,Auburn,CA,95603
+376805166,45.4745117,-122.8670360,Dutch Bros. Coffee,6270,Southwest 185th Avenue,Beaverton,OR,97007
+376910042,36.1002716,-115.1120102,Dutch Bros. Coffee,2840,East Tropicana Avenue,Las Vegas,NV,89121
+384019068,30.2305775,-97.7875295,Dutch Bros. Coffee,1910,West Ben White Boulevard,Austin,TX,78704
+384117410,44.5849331,-123.2566933,Dutch Bros. Coffee,1765,Northwest 9th Street,Corvallis,OR,97330-2142
+384761262,33.5008310,-112.0647047,Dutch Bros. Coffee,4433,North 7th Street,Phoenix,AZ,85014
+385778780,39.4843270,-119.7930006,Dutch Bros. Coffee,4555,South Virginia Street,Reno,NV,89502
+388798529,45.5702647,-122.5462018,Dutch Bros. Coffee,11609,Northeast Glenn Widing Drive,Portland,OR,97220
+389323431,45.6424023,-122.6133377,Dutch Bros. Coffee,5700,Northeast Fourth Plain Boulevard,Vancouver,WA,98661
+393628183,35.0054666,-85.1521413,Dutch Bros. Coffee,,,,,
+401881205,38.0609769,-84.4666730,Dutch Bros. Coffee,234,East New Circle Road,Lexington,KY,
+404339924,47.6698071,-117.4108507,Dutch Bros. Coffee,1306,North Division Street,Spokane,WA,99203
+404339925,47.7153631,-117.3956420,Dutch Bros. Coffee,931,East Francis Avenue,Spokane,WA,99208
+405810203,47.7154878,-117.4256957,Dutch Bros. Coffee,1010,West Francis Avenue,Spokane,WA,99208
+409611932,45.3278404,-118.0810653,Dutch Bros. Coffee,2003,East Q Avenue,La Grande,OR,97850
+415202400,47.7368297,-117.4117221,Dutch Bros. Coffee,8701,North Division Street,Spokane,WA,99218
+420483347,47.6580060,-117.2393498,Dutch Bros. Coffee,20,North Pines Road,Spokane Valley,WA,99206
+421453808,44.0479194,-123.0878961,Dutch Bros. Coffee,311,East 11th Avenue,Eugene,OR,97401
+424883136,44.0524099,-123.1253815,Dutch Bros. Coffee,2145,West 7th Avenue,Eugene,OR,97402
+432512920,45.1515703,-122.8316018,Dutch Bros. Coffee,1775,Mount Hood Avenue,Woodburn,OR,97071
+436460319,44.9304016,-123.0437509,Dutch Bros. Coffee,1096,Commercial Street Southeast,Salem,OR,97302
+442972075,33.5920904,-101.8561685,Dutch Bros. Coffee,1711,Marsha Sharp Freeway,Lubbock,TX,79415
+446474072,47.6525895,-117.3578814,Dutch Bros. Coffee,402,South Freya Street,Spokane,WA,99202
+455390306,38.8539165,-104.7761776,Dutch Bros. Coffee,1440,North Circle Drive,Colorado Springs,CO,80909
+455659867,44.8492011,-123.2290473,Dutch Bros. Coffee,165,Pacific Avenue North,Monmouth,OR,97361
+456292409,42.4386101,-122.8374567,Dutch Bros. Coffee,8380,Crater Lake Highway,White City,OR,97503
+462655629,43.6190942,-116.3775274,Dutch Bros. Coffee,1351,East Fairview Avenue,Meridian,ID,83642
+463367492,44.6292696,-124.0617270,Dutch Bros. Coffee,822,Southwest Coast Highway,Newport,OR,97365
+463559852,43.9844248,-124.1015677,Dutch Bros. Coffee,1769,20th Street,Florence,OR,97439
+468689680,40.5963614,-122.3867264,Dutch Bros. Coffee,695,Market Street,Redding,CA,96003
+471542219,33.3905895,-111.8577266,Dutch Bros. Coffee,1326,South Alma School Road,Mesa,AZ,85210
+471651380,47.6910264,-116.8001876,Dutch Bros. Coffee,1680,Northwest Boulevard,Coeur D'Alene,ID,83815
+479409267,45.6749418,-122.6631599,Dutch Bros. Coffee,7300,Northeast Highway 99,Vancouver,WA,98665
+482738176,45.4904574,-122.6399882,Dutch Bros. Coffee,4455,Southeast 26th Avenue,Portland,OR,97202
+487925603,45.6971715,-121.5231773,Dutch Bros. Coffee,1629,12th Street,Hood River,OR,97031
+490492605,32.7987946,-115.5703184,Dutch Bros. Coffee,,,El Centro,CA,92243
+496025765,45.3661614,-122.8463408,Dutch Bros. Coffee,16482,Southwest Langer Drive,Sherwood,OR,97140
+496540337,46.1856509,-123.8576527,Dutch Bros. Coffee,468,West Marine Drive,Astoria,OR,97103
+499979600,32.7057830,-97.3520589,Dutch Bros. Coffee,2317,West Berry Street,Fort Worth,TX,76110
+502634382,40.5874101,-122.3923726,Dutch Bros. Coffee,1200,Market Street,Redding,CA,96001
+502797837,44.0616905,-121.3028386,Dutch Bros. Coffee,1143,Northeast 3rd Street,Bend,OR,97701
+503697915,44.0873588,-121.3065730,Dutch Bros. Coffee,62995,North Highway 97,Bend,OR,97703
+504051060,44.0498676,-121.3315377,Dutch Bros. Coffee,120,Southwest Century Drive,Bend,OR,97702
+505755299,44.0440611,-121.3029123,Dutch Bros. Coffee,603,Southeast 3rd Street,Bend,OR,97702
+506266572,44.0233598,-121.3158216,Dutch Bros. Coffee,61223,South Highway 97,Bend,OR,97702
+507432311,44.0547206,-121.2715564,Dutch Bros. Coffee,2155,Northeast Highway 20,Bend,OR,97701
+510052826,45.5378614,-122.6986422,Dutch Bros. Coffee,2110,Northwest 23rd Avenue,Portland,OR,97210
+518946011,40.5604301,-105.0397169,Dutch Bros. Coffee,2039,South Timberline Road,Fort Collins,CO,80525
+518957813,37.4993195,-120.8502848,Dutch Bros. Coffee,699,North Golden State Road,Turlock,CA,95380
+529271021,45.4882517,-122.5938702,Dutch Bros. Coffee,6710,Southeast Foster Road,Portland,OR,97206
+538414590,47.5999401,-122.6289020,Dutch Bros. Coffee,3900,Wheaton Way,Bremerton,WA,98310
+544152059,33.4169741,-111.9260221,Dutch Bros. Coffee,1037,South Rural Road,Tempe,AZ,85281
+546132520,44.9463794,-123.0500826,Dutch Bros. Coffee,525,Wallace Road Northwest,Salem,OR,97304
+546735186,40.1663919,-122.2277826,Dutch Bros. Coffee,430,South Main Street,Red Bluff,CA,96080
+550000772,46.1309593,-122.9400585,Dutch Bros. Coffee,901,15th Avenue,Longview,WA,98632
+550747472,43.6508637,-116.4134449,Dutch Bros. Coffee,5072,North Linder Road,Meridian,ID,83646
+551517995,38.6770234,-121.7603864,Dutch Bros. Coffee,1332,East Main Street,Woodland,CA,95776
+554955525,45.4272618,-122.8461428,Dutch Bros. Coffee,16400,Southwest Barrows Road,Beaverton,OR,97007
+557532062,45.6163366,-122.4796210,Dutch Bros. Coffee,18911,Southeast Mill Plain Boulevard,East Vancouver,WA,98683
+558700903,33.5366528,-112.2633610,Dutch Bros. Coffee,6965,North 95th Avenue,Glendale,AZ,85305
+558897242,43.6153994,-116.2846727,Dutch Bros. Coffee,1181,North Milwaukee Street,Boise,ID,83704
+574651481,43.2377282,-123.3709142,Dutch Bros. Coffee,2460,Stewart Parkway,Roseburg,OR,97470
+582903585,34.9056482,-82.3316555,Dutch Bros. Coffee,3009,Wade Hampton Boulevard,Taylors,SC,29687
+583617867,40.5754999,-122.3526498,Dutch Bros. Coffee,2221,Churn Creek Road,Redding,CA,96002
+591395648,45.0057819,-122.7931406,Dutch Bros. Coffee,705,McClaine Street,Silverton,OR,97381
+592802625,45.6075057,-121.2025835,Dutch Bros. Coffee,1342,West 6th Street,The Dalles,OR,97058
+603451306,42.1549353,-87.9600100,Dutch Bros. Coffee,80,McHenry Road,Buffalo Grove,IL,60089
+610453150,38.4087002,-121.3849202,Dutch Bros. Coffee,8610,Elk Grove Boulevard,Elk Grove,CA,95624
+610825241,28.6531824,-81.2086398,Dutch Bros. Coffee,1197,Alafaya Trail,,,
+617893015,44.0458962,-122.9256207,Dutch Bros. Coffee,5850,Main Street,Springfield,OR,97478
+624117860,46.0083765,-123.9142010,Dutch Bros. Coffee,2271,North Roosevelt Drive,Seaside,OR,97138
+631931860,32.6746054,-97.1997565,Dutch Bros. Coffee,4500,Little Road,Arlington,TX,76016
+641706419,44.9712853,-124.0147397,Dutch Bros. Coffee,711,Oregon Coast Highway,Lincoln City,OR,97367
+649375920,46.9774340,-123.8084396,Dutch Bros. Coffee,810,East Wishkah Street,Aberdeen,WA,98520
+652349041,33.5380005,-112.0560070,Dutch Bros. Coffee,1201,East Glendale Avenue,Phoenix,AZ,85020
+655438643,45.7520303,-122.8778899,Dutch Bros. Coffee,33503,Southwest Chinook Plaza,Scappoose,OR,97056
+663309167,43.6225582,-116.2086960,Dutch Bros. Coffee,1423,West State Street,Boise,ID,83702
+664884302,42.3377078,-122.8712945,Dutch Bros. Coffee,800,Biddle Road,Medford,OR,97504
+665249058,42.2793923,-122.8209872,Dutch Bros. Coffee,724,North Main Street,Phoenix,OR,97535
+669271853,35.6379852,-97.4830547,Dutch Bros. Coffee,1500,South Broadway,Edmond,OK,73013
+669386271,46.9749362,-120.5409916,Dutch Bros. Coffee,1800,Canyon Road,Ellensburg,WA,98926
+669785735,33.6021737,-111.9881375,Dutch Bros. Coffee,12629,North Paradise Village Parkway West,Phoenix,AZ,85032
+673702899,29.3569892,-98.5298911,Dutch Bros. Coffee,2227,Southwest Military Drive,San Antonio,TX,78224
+675836348,29.5098859,-98.3845750,Dutch Bros. Coffee,5398,Walzem Road,San Antonio,TX,78218
+676939848,36.2009464,-115.1228490,Dutch Bros. Coffee,2245,North Las Vegas Boulevard,North Las Vegas,NV,89030
+676940879,36.0426876,-115.1500720,Dutch Bros. Coffee,590,East Windmill Lane,Las Vegas,NV,89123
+676940880,36.0345478,-115.2026257,Dutch Bros. Coffee,4585,Blue Diamond Road,Las Vegas,NV,89139
+677757627,43.5857679,-116.3931949,Dutch Bros. Coffee,37,East Calderwood Drive,Meridian,ID,83642
+678804976,38.4383064,-121.3723194,Dutch Bros. Coffee,8841,Sheldon Road,Elk Grove,CA,95624
+681029462,38.7515600,-121.3103914,Dutch Bros. Coffee,1225,Baseline Road,Roseville,CA,95747
+682034310,46.6785700,-122.9740227,Dutch Bros. Coffee,620,Northwest Arkansas Way,Chehalis,WA,98532
+682736043,40.4368133,-105.0778471,Dutch Bros. Coffee,125,West 43rd Street,Loveland,CO,80538
+684680992,40.5690321,-122.3876776,Dutch Bros. Coffee,3025,South Market Street,Redding,CA,96001
+691057654,47.4728623,-122.2181413,Dutch Bros. Coffee,735,Hardie Avenue Southwest,Renton,WA,98057
+692359192,38.4531599,-122.7170722,Dutch Bros. Coffee,1300,Mendocino Avenue,Santa Rosa,CA,95401
+692489592,43.3606094,-124.2124706,Dutch Bros. Coffee,843,South 1st Street,Coos Bay,OR,97420
+698405585,35.1941708,-101.8177304,Dutch Bros. Coffee,1600,Ross Street,Amarillo,TX,79102
+700750053,46.2371028,-119.2830650,Dutch Bros. Coffee,496,Keene Road,Richland,WA,99352
+708063371,45.9087713,-122.7457749,Dutch Bros. Coffee,435,Beechwood Street,Woodland,WA,98674
+708965557,39.1563720,-119.7667250,Dutch Bros. Coffee,1231,South Carson Street,Carson City,NV,89701
+711538307,33.4156911,-111.5571053,Dutch Bros. Coffee,944,West Apache Trail,Apache Junction,AZ,85120
+712396850,34.7283584,-112.0107883,Dutch Bros. Coffee,1519,East State Route 89A,Cottonwood,AZ,86326
+734353561,44.9183054,-122.9807574,Dutch Bros. Coffee,810,Lancaster Drive Southeast,Salem,OR,97317
+737310293,35.0946834,-106.7089635,Dutch Bros. Coffee,700,Coors Boulevard Northwest,Albuquerque,NM,87121
+738310979,43.5818251,-116.2133066,Dutch Bros. Coffee,2272,South Vista Avenue,Boise,ID,83705
+738666271,44.9435756,-122.9829955,Dutch Bros. Coffee,1102,Lancaster Drive Northeast,Salem,OR,97301
+744570821,46.2708264,-119.1775025,Dutch Bros. Coffee,6609,Burden Boulevard,Pasco,WA,99301
+752709911,38.6759847,-121.7277878,Dutch Bros. Coffee,2030,Trade Court,Woodland,CA,95776
+753112271,40.4336616,-122.2893208,Dutch Bros. Coffee,5025,Rhonda Road,Anderson,CA,96007
+764077879,43.5781700,-116.1933170,Dutch Bros. Coffee,2630,South Broadway Avenue,Boise,ID,83706
+765809659,38.9258910,-104.7211256,Dutch Bros. Coffee,6405,Source Center Point,Colorado Springs,CO,80923
+767743948,44.0479067,-123.1183231,Dutch Bros. Coffee,1701,West 11th Avenue,Eugene,OR,97402
+771110244,44.1036457,-123.1318166,Dutch Bros. Coffee,2720,River Road,Eugene,OR,97404
+777803696,45.7225349,-122.6524163,Dutch Bros. Coffee,14000,Northeast 20th Avenue,Vancouver,WA,98686
+778945979,46.2417686,-119.1260097,Dutch Bros. Coffee,2601,Court Street,Pasco,WA,99301
+779247489,40.5361637,-122.3031192,Dutch Bros. Coffee,8548,Airport Road,Redding,CA,96002
+779802370,38.2495670,-122.0530804,Dutch Bros. Coffee,1420,West Texas Street,Fairfield,CA,94533
+784716564,40.5248624,-105.0774947,Dutch Bros. Coffee,121,Kensington Drive,Fort Collins,CO,80525
+789364941,36.2858667,-115.3145413,Dutch Bros. Coffee,6884,North Hualapai Way,Las Vegas,NV,89149
+793336374,44.0764883,-123.1483903,Dutch Bros. Coffee,,,,,
+810707255,38.6777167,-121.7833539,Dutch Bros. Coffee,7,Main Street,Woodland,CA,95695
+812705659,33.3591235,-111.7894060,Dutch Bros. Coffee,459,North Gilbert Road,Gilbert,AZ,85234
+815202020,43.5905788,-116.3675449,Dutch Bros. Coffee,2170,East Overland Road,Meridian,ID,83642
+816349363,32.0896346,-110.7768109,Dutch Bros. Coffee,10115,East Old Vail Road,Tucson,AZ,85747
+817961548,33.4520290,-111.7880716,Dutch Bros. Coffee,1960,East McKellips Road,Mesa,AZ,85203
+818436521,39.5287946,-104.7669627,Dutch Bros. Coffee,10365,South Parker Road,Parker,CO,80134
+820099831,33.3629656,-111.8249844,Dutch Bros. Coffee,722,North McQueen Road,Gilbert,AZ,85233
+825746990,46.8031857,-123.0126239,Dutch Bros. Coffee,19623,Elderberry Street Southwest,Rochester,WA,98579
+834125656,33.3254594,-111.7218490,Dutch Bros. Coffee,1370,South Higley Road,Gilbert,AZ,85296
+837175122,33.6757509,-111.9246296,Dutch Bros. Coffee,20795,North Scottsdale Road,Scottsdale,AZ,85255
+840341620,39.7405777,-105.0699461,Dutch Bros. Coffee,6671,West Colfax Avenue,Lakewood,CO,80214-1803
+847842981,33.3947991,-111.7371214,Dutch Bros. Coffee,1136,South Greenfield Road,Mesa,AZ,85206
+848768599,47.6560945,-117.2811133,Dutch Bros. Coffee,9205,East 1st Avenue,Spokane Valley,WA,99206
+851934897,33.2637266,-111.6325522,Dutch Bros. Coffee,20898,East Queen Creek Road,Queen Creek,AZ,85142
+854317514,45.6595604,-122.5570591,Dutch Bros. Coffee,11220,Northeast 51st Circle,Vancouver,WA,98682
+854773571,40.7963369,-124.1758593,Dutch Bros. Coffee,1108,Broadway,Eureka,CA,95501
+858295669,43.6952093,-116.3829437,Dutch Bros. Coffee,51,South Urban Gate Avenue,Eagle,ID,83616
+860273654,44.8808131,-123.0283243,Dutch Bros. Coffee,1330,Barnes Avenue Southeast,Salem,OR,97306
+860775026,46.2117643,-119.1173846,Dutch Bros. Coffee,3,West Columbia Drive,Kennewick,WA,99336
+864182823,32.3601428,-111.0864335,Dutch Bros. Coffee,5690,West Cortaro Farms Road,Tucson,AZ,85742
+875347657,46.2164405,-119.2253443,Dutch Bros. Coffee,731,North Columbia Center Boulevard,Kennewick,WA,99336
+875651992,44.0805409,-123.0673632,Dutch Bros. Coffee,1633,Coburg Road,Eugene,OR,97401
+875652202,45.1968086,-123.2078209,Dutch Bros. Coffee,1641,Southwest Baker Street,McMinnville,OR,97128
+876317917,39.7150525,-121.8055795,Dutch Bros. Coffee,480,East Park Avenue,Chico,CA,95928
+884430667,45.5202211,-123.0544303,Dutch Bros. Coffee,,,,,
+895034030,32.1872765,-110.9441645,Dutch Bros. Coffee,2995,South Kino Parkway,Tucson,AZ,85713
+901693830,47.1550408,-122.2947934,Dutch Bros. Coffee,201,39th Avenue Southwest,Puyallup,WA,98373
+903077306,35.2232015,-106.6966518,Dutch Bros. Coffee,2121,r Boulevard,Rio Rancho,NM,87124
+908365233,35.3972026,-118.9747003,Dutch Bros. Coffee,,,,,
+916053960,39.5956444,-104.8202433,Dutch Bros. Coffee,14505,East Arapahoe Road,Aurora,CO,80016
+921079935,33.6096642,-112.2399143,Dutch Bros. Coffee,8387,West Thunderbird Road,Peoria,AZ,85381
+922793946,44.5473167,-123.2653133,Dutch Bros. Coffee,1855,Southeast 3rd Street,Corvallis,OR,97333
+925357479,42.3042366,-122.8526749,Dutch Bros. Coffee,2338,South Pacific Highway,Medford,OR,97501
+925751952,32.3830625,-110.9632449,Dutch Bros. Coffee,9730,North Oracle Road,Oro Valley,AZ,85704
+926901171,33.4697864,-111.9265932,Dutch Bros. Coffee,,,,,
+930592506,35.2371124,-106.6565588,Dutch Bros. Coffee,1440,Rio Rancho Boulevard Southeast,Rio Rancho,NM,87124
+932254885,39.2379593,-121.0366518,Dutch Bros. Coffee,2094,Nevada City Highway,Grass Valley,CA,95945
+932259538,38.9563330,-121.1017320,Dutch Bros. Coffee,3995,Grass Valley Highway,Auburn,CA,95602
+933938775,35.2050695,-111.6125776,Dutch Bros. Coffee,1771,North Fourth Street,Flagstaff,AZ,86004
+936562925,39.4614777,-119.7813594,Dutch Bros. Coffee,7250,South Virginia Street,Reno,NV,89511
+937361720,33.3940392,-111.9393761,Dutch Bros. Coffee,3213,South Mill Avenue,Tempe,AZ,85282
+943068958,36.1440041,-115.1842010,Dutch Bros. Coffee,3121,West sahara Avenue,Las Vegas,NV,89102
+943959137,44.0806551,-123.0420490,Dutch Bros. Coffee,3256,Gateway Street,Springfield,OR,97477
+945300447,35.3205846,-106.5502564,Dutch Bros. Coffee,340,US 550,Bernalillo,NM,87004
+948928461,43.4821512,-112.0173884,Dutch Bros. Coffee,830,East 17th Street,Idaho Falls,ID,83404
+951823888,43.6191749,-116.3210301,Dutch Bros. Coffee,1589,North Wildwood Way,Boise,ID,83713
+953200227,42.3187960,-122.8284932,Dutch Bros. Coffee,2901,Doctors Park Drive,Medford,OR,97504
+953205717,42.3444567,-122.8804583,Dutch Bros. Coffee,1767,North Riverside Avenue,Medford,OR,97501
+953221483,42.3193115,-122.8654170,Dutch Bros. Coffee,816,South Riverside Avenue,Medford,OR,97501
+953897213,42.3276476,-122.8667125,Dutch Bros. Coffee,614,East Main,Medford,OR,97504
+954091548,39.7448218,-121.8512214,Dutch Bros. Coffee,1733,Esplanade,Chico,CA,95928
+954459941,42.3350219,-122.8872392,Dutch Bros. Coffee,1005,Summit Avenue,Medford,OR,97501
+954469193,42.3235986,-122.9093306,Dutch Bros. Coffee,2809,West Main Street,Medford,OR,97501
+954624351,39.5193408,-105.3060380,Dutch Bros. Coffee,10855,United States Highway 285,Conifer,CO,80433
+954708580,43.6064054,-116.5128719,Dutch Bros. Coffee,16040,Idaho Center Boulevard,Nampa,ID,83687
+955068752,43.5753970,-116.2746015,Dutch Bros. Coffee,7401,West Victory Road,Boise,ID,83709
+955215487,43.4978356,-111.9994808,Dutch Bros. Coffee,221,North Woodruff Avenue,Idaho Falls,ID,83401
+957699237,42.1845551,-122.6864167,Dutch Bros. Coffee,1644,Ashland Street,Ashland,OR,97520
+974697428,41.7558253,-124.1962121,Dutch Bros. Coffee,560,L Street,Crescent City,CA,95531
+979879677,33.3050978,-111.9052033,Dutch Bros. Coffee,3665,West Chandler Boulevard,Chandler,AZ,85226
+985072773,33.6273557,-111.8966983,Dutch Bros. Coffee,15600,North Hayden Road,Scottsdale,AZ,85260
+985416451,45.5194653,-123.1044208,Dutch Bros. Coffee,2406,Pacific Avenue,Forest Grove,OR,97116
+985655044,40.5653425,-122.3536036,Dutch Bros. Coffee,2900,Churn Creek Road,Redding,CA,96002
+987225802,44.0583053,-123.0003267,Dutch Bros. Coffee,1503,Mohawk Boulevard,Springfield,OR,97477
+987240227,44.0455972,-122.9627226,Dutch Bros. Coffee,,Main Street,Springfield,OR,97478
+987240237,44.0519251,-123.0947115,Dutch Bros. Coffee,110,West 7th Avenue,Eugene,OR,97401
+992028028,33.4376482,-112.5559061,Dutch Bros. Coffee,1005,South Watson Road,Buckeye,AZ,85326
+992067921,44.9505129,-122.9967485,Dutch Bros. Coffee,3179,Market Street Northeast,Salem,OR,97301
+995025706,41.7483264,-111.8340653,Dutch Bros. Coffee,910,North Main Street,Logan,UT,84321
+995488109,47.6427166,-117.5509689,Dutch Bros. Coffee,10109,West Sunset Highway,Spokane,WA,99224
+1003792191,43.5477935,-116.3137000,Dutch Bros. Coffee,6076,South Five Mile Road,Boise,ID,83709
+1004765254,47.1789563,-122.5529803,Dutch Bros. Coffee,8624,Steilacoom Boulevard Southwest;Steilacoom Boulevard,Lakewood;Southwest Lakewood,WA,98498
+1005108224,33.4863481,-112.3634949,Dutch Bros. Coffee,14160,West Indian School Road,Goodyear,AZ,85395
+1007181184,33.6112891,-112.2369467,Dutch Bros. Coffee,13929,North 83rd Avenue,Peoria,AZ,85381
+1009877346,40.6527016,-111.9830341,Dutch Bros. Coffee,3883,West 5400 South,Taylorsville,UT,84129
+1010522471,33.6392422,-112.1836083,Dutch Bros. Coffee,5724,West Bell Road,Glendale,AZ,85308
+1011922147,37.9506031,-121.2911579,Dutch Bros. Coffee,139,South Center Street,Stockton,CA,95202
+1011922155,38.0212379,-121.2937861,Dutch Bros. Coffee,1509,East Hammer Lane,Stockton,CA,95210
+1028458023,47.6887721,-117.3655831,Dutch Bros. Coffee,3421,North Market,Spokane,WA,99207
+1029549193,42.2498091,-121.7880241,Dutch Bros. Coffee,2568,Campus Drive,Klamath Falls,OR,97601
+1029853198,36.2014240,-83.3348977,Dutch Bros. Coffee,2850,West Andrew Johnson Highway,Morristown,TN,37814
+1031455091,43.5899055,-116.2894215,Dutch Bros. Coffee,8649,West Overland Road,Boise,ID,83709
+1033988330,43.6033040,-116.2439100,Dutch Bros. Coffee,101,South Orchard Street,Boise,ID,83705
+1034203820,38.3141257,-122.2977696,Dutch Bros. Coffee,2815,Jefferson Street,Napa,CA,94558
+1040404456,44.2698220,-121.1843430,Dutch Bros. Coffee,1501,Southwest Highland,Redmond,OR,97756
+1047328607,45.4718225,-123.8447015,Dutch Bros. Coffee,2150,North Main,Tillamook,OR,97141
+1049452002,42.4393367,-123.3271489,Dutch Bros. Coffee,150,Southwest 6th Street,Grants Pass,OR,97526
+1049993908,40.6963915,-111.9694055,Dutch Bros. Coffee,3279,West 3500 South,West Valley City,UT,84119
+1050882699,33.4948280,-112.0160025,Dutch Bros. Coffee,3045,East Indian School Road,Phoenix,AZ,85016
+1052180200,43.8041805,-123.0458057,Dutch Bros. Coffee,1545,Gateway Boulevard,Cottage Grove,OR,97424
+1055652743,36.1528804,-86.6843573,Dutch Bros. Coffee,622,McGavock Pike,Nashville,TN,37214
+1059731815,42.1680050,-123.6459316,Dutch Bros. Coffee,115,North Redwood Highway,Cave Junction,OR,97523
+1062965235,39.8859400,-104.8077880,Dutch Bros. Coffee,15431,East 104th Avenue,Commerce City,CO,80022
+1064548320,44.6221630,-123.1101036,Dutch Bros. Coffee,1895,Pacific Boulevard Southwest,Albany,OR,97322
+1065553896,34.5980951,-112.4580371,Dutch Bros. Coffee,3169,Willow Creek Road,Prescott,AZ,86301
+1070087299,34.6480588,-86.7179106,Dutch Bros. Coffee,2280,Zierdt Road Southwest,Huntsville,AL,35824
+1071248062,44.6328834,-123.0899799,Dutch Bros. Coffee,,,,,
+1071334207,43.1471889,-123.3806738,Dutch Bros. Coffee,4635,Carnes Road,Roseburg,OR,97471
+1072374186,33.4544184,-112.3058051,Dutch Bros. Coffee,888,North 114th Avenue,Avondale,AZ,85323
+1075009446,33.3628547,-111.9283468,Dutch Bros. Coffee,6461,South Rural Road,Tempe,AZ,85283
+1078401097,45.5044241,-122.4842657,Dutch Bros. Coffee,17404,Southeast Division Street,Portland,OR,97236
+1080122114,42.4576959,-123.3210710,Dutch Bros. Coffee,1698,Northeast 7th Street,Grants Pass,OR,97526
+1081318283,39.7397357,-104.8172627,Dutch Bros. Coffee,14650,East Colfax,Aurora,CO,80011
+1081973945,29.4457703,-98.6550569,Dutch Bros. Coffee,8614,Potranco Road,San Antonio,TX,78251
+1087287207,33.2838637,-111.7558823,Dutch Bros. Coffee,3670,South Val Vista Drive,Gilbert,AZ,85297
+1088050705,33.4529928,-112.3930027,Dutch Bros. Coffee,580,North Estrella Parkway,Goodyear,AZ,85338
+1089975768,33.5773674,-101.9460830,Dutch Bros. Coffee,5923,19th Street,Lubbock,TX,79407
+1091135788,34.6881532,-118.0943015,Dutch Bros. Coffee,44318,20th Street East,Lancaster,CA,93535
+1091137305,34.7036491,-118.1671734,Dutch Bros. Coffee,2028,West Avenue I,Lancaster,CA,93536
+1091625930,32.6317702,-97.4089383,Dutch Bros. Coffee,5328,Sycamore School Road,Fort Worth,TX,76123
+1092240681,47.7156234,-116.8972457,Dutch Bros. Coffee,3782,East Mullan Avenue,Post Falls,ID,83854
+1092676088,36.1960579,-86.6208902,Dutch Bros. Coffee,4001,Lebanon Pike,Hermitage,TN,37076
+1093417625,34.5798231,-118.0833638,Dutch Bros. Coffee,2560,East Palmdale Boulevard,Palmdale,CA,93550
+1094547642,30.5517399,-97.6912511,Dutch Bros. Coffee,3589,North IH 35,Round Rock,TX,78664
+1096510829,32.7575735,-97.7134373,Dutch Bros. Coffee,2795,Fort Worth Highway,Hudson Oaks,TX,76087
+1098139985,31.5493418,-97.1251758,Dutch Bros. Coffee,901,South 6th Street,Waco,TX,76706
+1104547493,47.4360179,-120.3254316,Dutch Bros. Coffee,1026,North Miller Street,Wenatchee,WA,98801
+1106405646,44.5505038,-123.3123255,Dutch Bros. Coffee,5420,Southwest Philomath Boulevard,Corvallis,OR,97333
+1108854542,38.9910923,-104.7937366,Dutch Bros. Coffee,11020,Cross Peak View,Colorado Springs,CO,80921
+1109087625,36.8225815,-119.8257245,Dutch Bros. Coffee,1773,West Bullard Avenue,Fresno,CA,93711
+1109766679,47.9881885,-122.2015956,Dutch Bros. Coffee,2202,Broadway,Everett,WA,98201
+1110935964,47.4136324,-120.3043564,Dutch Bros. Coffee,739,South Mission Street,Wenatchee,WA,98801
+1111220804,40.8033354,-124.1576692,Dutch Bros. Coffee,430,N Street,Eureka,CA,95501
+1112589850,31.7598005,-106.3545394,Dutch Bros. Coffee,1122,McRae Boulevard,El Paso,TX,79925
+1113411400,43.6624791,-116.4363675,Dutch Bros. Coffee,3377;3411,West Chinden Boulevard,Meridian,ID,83646
+1115353466,33.4926173,-101.9044202,Dutch Bros. Coffee,11201,Quaker Avenue,Lubbock,TX,79424
+1119755564,36.1303483,-96.1167032,Dutch Bros. Coffee,490,South Wilson Avenue,Sand Springs,OK,74063
+1121596252,29.5143370,-98.6330580,Dutch Bros. Coffee,7962,Bandera Road,San Antonio,TX,78250
+1122458965,40.6525302,-111.9356531,Dutch Bros. Coffee,1517,West 5400 South,Taylorsville,UT,84123
+1122798495,39.0142489,-94.7178990,Dutch Bros. Coffee,11335,Shawnee Mission Parkway,Shawnee,KS,66203
+1124457303,29.6505690,-95.7067673,Dutch Bros. Coffee,18520,West Airport Boulevard,Richmond,TX,77407
+1144575568,32.3380232,-111.0534731,Dutch Bros. Coffee,4144,West Ina Road,Tucson,AZ,85741
+1149985733,46.6066610,-120.5079140,Dutch Bros. Coffee,305,North 1st Street,Yakima,WA,98901
+1153400650,36.2264063,-119.3149211,Dutch Bros. Coffee,2066,East Prosperity Avenue,Tulare,CA,93274
+1153883907,33.5678014,-111.8865480,Dutch Bros. Coffee,8975,North 90th Street,Scottsdale,AZ,85258
+1155296961,36.0451982,-115.0471148,Dutch Bros. Coffee,251,North Stephanie Street,Henderson,NV,89074
+1157116161,33.6103733,-112.4243137,Dutch Bros. Coffee,16986,West Waddell Road,Surprise,AZ,85388
+1157709099,41.4871471,-112.0270026,Dutch Bros. Coffee,485,West Westland Drive,Brigham City,UT,84302
+1159264834,34.2334649,-111.3238489,Dutch Bros. Coffee,602,S Beeline Hwy,Payson,AZ,85541
+1159407204,30.6324081,-97.7028461,Dutch Bros. Coffee,1309,West University Avenue,Georgetown,TX,78628
+1160958694,38.9253102,-94.8353092,Dutch Bros. Coffee,11220,South Lone Elm Road,Olathe,KS,66061
+1160996160,39.1246338,-119.7720115,Dutch Bros. Coffee,211,West Appion Way,Carson City,NV,89703
+1163064165,32.8792934,-111.6920109,Dutch Bros. Coffee,2211,East Florence Boulevard,Casa Grande,AZ,85122
+1163808599,33.0560260,-96.7075868,Dutch Bros. Coffee,720,West Spring Creek Parkway,Plano,TX,75023
+1165322464,33.4522005,-111.7913708,Dutch Bros. Coffee,1822,East McKellips Road,Mesa,AZ,85203
+1171030060,40.3799513,-111.9168125,Dutch Bros. Coffee,963,North Redwood Road,Saratoga Spring,UT,84045
+1175160416,36.2391205,-115.2310723,Dutch Bros. Coffee,4340,North Rancho Drive,Las Vegas,NV,89130
+1175991336,38.8942336,-104.7517328,Dutch Bros. Coffee,4320,Austin Bluffs Parkway,Colorado Springs,CO,80918
+1178016962,35.0770941,-106.7431596,Dutch Bros. Coffee,220,98th Street Northwest,Albuquerque,NM,87121
+1178208427,35.1902155,-106.7270990,Dutch Bros. Coffee,9600,Universe Boulevard Northwest,Albuquerque,NM,87114
+1182594224,34.1345202,-117.4337806,Dutch Bros. Coffee,17010,South Highland Avenue,Fontana,CA,92336
+1186002185,37.9686273,-121.2990274,Dutch Bros. Coffee,1665,pacific Avenue,Stockton,CA,95204
+1186936665,46.2126116,-119.1731434,Dutch Bros. Coffee,3918,West Clearwater Avenue,Kennewick,WA,99336
+1190017598,47.7297220,-116.7871774,Dutch Bros. Coffee,118,West Hanley Avenue,Coeur D'Alene,ID,83815
+1193679724,45.6723123,-122.5262096,Dutch Bros. Coffee,14303,Northeast Fourth Plain Boulevard,Vancouver,WA,98684
+1197704414,29.5186370,-98.6651341,Dutch Bros. Coffee,9290,Guilbeau Road,San Antonio,TX,78250
+1200021204,32.1912686,-110.7932805,Dutch Bros. Coffee,9330,East Golf Links Road,Tucson,AZ,85730
+1200711323,38.7218955,-104.7140778,Dutch Bros. Coffee,,,,,
+1201220171,30.3853904,-97.6467855,Dutch Bros. Coffee,1815;1801,East Parmer Lane,Austin,TX,78754
+1201741591,39.4361808,-119.7579847,Dutch Bros. Coffee,740,South Meadows Parkway,Reno,NV,89521
+1202406142,43.5625949,-116.5726393,Dutch Bros. Coffee,624,12th Avenue Road,Nampa,ID,83686
+1204496955,33.0710299,-97.0515394,Dutch Bros. Coffee,1501,Justin Road,Flower Mound,TX,75028
+1205102978,32.5760723,-97.3333218,Dutch Bros. Coffee,829,West Rendon Crowley Road,Fort Worth,TX,76036
+1209916365,37.0574021,-120.8329315,Dutch Bros. Coffee,,East Pacheco Boulevard,Los Banos,CA,93635
+1211896990,29.5167377,-98.5255193,Dutch Bros. Coffee,6024,6024 West Avenue,Castle Hills,TX,78213
+1215433909,42.3890275,-122.8848646,Dutch Bros. Coffee,4990,Table Rock Road,Central Point,OR,97502
+1216153654,30.5773418,-96.3168922,Dutch Bros. Coffee,12065,Wellborn Road,College Station,TX,77845
+1226601041,33.4638854,-112.2385688,Dutch Bros. Coffee,8301,West Lynwood Street,Tolleson,AZ,85353
+1227203918,42.2067675,-121.7173280,Dutch Bros. Coffee,5805,South 6th Street,Klamath Falls,OR,97603
+1228797347,47.4061291,-120.2794334,Dutch Bros. Coffee,685,Grant Road,East Wenatchee,WA,98802
+1230235427,47.0558221,-122.7649169,Dutch Bros. Coffee,8229,Martin Way East,Lacey,WA,98516
+1230752580,36.1291813,-97.0509128,Dutch Bros. Coffee,633,North Perkins Road,Stillwater,OK,74075
+1231217187,33.6058388,-112.3584333,Dutch Bros. Coffee,13431,North Litchfield Road,Surprise,AZ,85379
+1231302792,47.0526208,-122.7841730,Dutch Bros. Coffee,7225,Martin Way East,Olympia,WA,98516
+1233734460,40.3589261,-111.7636548,Dutch Bros. Coffee,442,South Pleasant Grove Boulevard,Pleasant Grove,UT,84062
+1233967911,39.7654437,-105.1440419,Dutch Bros. Coffee,3478,Clear Creek Drive,Wheat Ridge,CO,80401
+1234186853,35.1495230,-101.9196220,Dutch Bros. Coffee,,,,,
+1238194468,31.5599029,-110.2568296,Dutch Bros. Coffee,,,,,
+1238716904,33.7280289,-116.2693274,Dutch Bros. Coffee,44175,Jefferson Street,La Quinta,CA,92253
+1239818835,36.8430581,-121.3916090,Dutch Bros. Coffee,1208,East Park Street,Hollister,CA,95023
+1242710406,36.0605770,-95.7824333,Dutch Bros. Coffee,701,East Kenosha Street,,,74012
+1243369843,36.2892133,-119.3143391,Dutch Bros. Coffee,4607,South Mooney Boulevard,Visalia,CA,93277
+1244071309,31.1165746,-97.4116099,Dutch Bros. Coffee,6520,West Adams Avenue,Temple,TX,76502
+1244828578,30.0353983,-95.5526239,Dutch Bros. Coffee,8617,Spring Cypress Road,Spring,TX,77379
+1250831414,30.0745284,-95.5028241,Dutch Bros. Coffee,5258,FM 2920,Spring,TX,77388
+1257340221,36.7652469,-119.7889235,Dutch Bros. Coffee,1831,East McKinley Avenue,Fresno,CA,93703
+1258462399,33.7021462,-117.9714115,Dutch Bros. Coffee,17954,Magnolia Street,Fountain Valley,CA,92708
+1261922911,36.1383625,-115.0650189,Dutch Bros. Coffee,2830,South Nellis Boulevard,Las Vegas,NV,89121
+1262763357,30.0826069,-95.4435113,Dutch Bros. Coffee,1943,Spring Stuebner Road,Spring,TX,77388
+1269082455,35.9047744,-86.3841358,Dutch Bros. Coffee,3255 Memorial Blvd.,Memorial Boulevard,Murfreesboro,TN,37129
+1271040036,36.8086771,-119.8257043,Dutch Bros. Coffee,1768,West Shaw Avenue,Fresno,CA,93711
+1271073467,47.6681314,-117.1532595,Dutch Bros. Coffee,18707,East Boone Avenue,Spokane Valley,WA,99016
+1271276504,43.6449198,-116.2723582,Dutch Bros. Coffee,5239,West Chinden Boulevard,Garden City,ID,83714
+1271603419,34.1073288,-117.6624684,Dutch Bros. Coffee,,,,,
+1274644428,36.3583921,-119.3315708,Dutch Bros. Coffee,3150,North Demaree Street,Visalia,CA,93291
+1274744219,33.0115621,-96.5861663,Dutch Bros. Coffee,2817,FM 544,Wylie,TX,75098
+1275280230,39.7090845,-104.7907139,Dutch Bros. Coffee,420,South Airport Boulevard,Aurora,CO,80017
+1276699538,31.7697701,-106.3030280,Dutch Bros. Coffee,1900,George Dieter Drive,,,
+1278582192,40.6091039,-111.9824263,Dutch Bros. Coffee,3843,West 7800 South,West Jordan,UT,84088
+1278655049,38.9427280,-94.7959335,Dutch Bros. Coffee,18181,West 101st Street,Lenexa,KS,66219
+1284297849,30.6716289,-97.9173507,Dutch Bros. Coffee,14200,TX 29,Liberty Hill,TX,78642
+1284299799,38.9417671,-104.6120680,Dutch Bros. Coffee,7510,Falcon Market Place,Falcon,CO,80831
+1289777322,36.0901601,-95.9228825,Dutch Bros. Coffee,4725,East 51st Street South,Tulsa,OK,74135
+1290816556,39.9989440,-104.9757089,Dutch Bros. Coffee,,,,,
+1291891495,38.7138335,-120.8431711,Dutch Bros. Coffee,,,,,
+1295590111,47.7026353,-117.0290964,Dutch Bros. Coffee,6299,West Pointe Parkway,Post Falls,ID,83854
+1298208229,32.9388414,-96.8553791,Dutch Bros. Coffee,14310,Marsh Lane,Addison,TX,75001
+1299379420,46.4197787,-117.0477605,Dutch Bros. Coffee,,,,,
+1299663527,34.5210972,-117.3320654,Dutch Bros. Coffee,15211,Hook Boulevard,Victorville,CA,92394
+1301397742,33.2615288,-111.7888906,Dutch Bros. Coffee,3055,South Gilbert Road,Chandler,AZ,85286
+1301418622,30.0151981,-97.8581584,Dutch Bros. Coffee,20325,South Interstate 35,Kyle,TX,78640
+1303028625,39.0400307,-94.3386706,Dutch Bros. Coffee,4131,South Little Blue Parkway,Independence,MO,64057
+1304563072,36.1166342,-97.1169438,Dutch Bros. Coffee,,West 6th Avenue,,,
+1305783099,34.0766185,-117.2083753,Dutch Bros. Coffee,,,,,
+1305961440,43.1348472,-115.6668207,Dutch Bros. Coffee,,,,,
+1306276662,34.0700684,-117.3716528,Dutch Bros. Coffee,163,West Valley Boulevard,Rialto,CA,92376
+1307191566,36.0755133,-83.9275239,Dutch Bros. Coffee,7004,Maynardville Pike,Knoxville,TN,37918
+1309156639,42.4239505,-123.3321705,Dutch Bros. Coffee,1390,Williams Highway,Grants Pass,OR,97527
+1310628833,32.9034862,-96.4650300,Dutch Bros. Coffee,2230,Ridge Road,Rockwall,TX,75087
+1312650532,32.9688132,-96.6060730,Dutch Bros. Coffee,5014,State Highway 78,Sachse,TX,75048
+1312957334,42.5915824,-114.4674420,Dutch Bros. Coffee,,,,,
+1319690727,31.1042019,-97.3580007,Dutch Bros. Coffee,201,North General Bruce Drive,Temple,TX,76504
+1321764226,39.9418464,-104.9926130,Dutch Bros. Coffee,270,West 136th Avenue,Westminster,CO,80234
+1328642458,36.0208014,-115.1278930,Dutch Bros. Coffee,1780,East Serene Avenue,Las Vegas,NV,89123
+1329553080,39.8847361,-104.9900660,Dutch Bros. Coffee,200,West 104th Avenue,Northglenn,CO,80234
+1330355370,29.5591114,-98.5181582,Dutch Bros. Coffee,13019,Blanco Road,San Antonio,TX,78216
+1331797093,40.5804027,-111.8718095,Dutch Bros. Coffee,,,,,
+1332758947,38.9373554,-95.2609061,Dutch Bros. Coffee,2531,Iowa Street,Lawrence,KS,66046
+1336061681,36.3625780,-86.4474288,Dutch Bros. Coffee,,,,,
+1339162867,38.7845786,-121.2483400,Dutch Bros. Coffee,3450,Sunset Boulevard,Rocklin,CA,95677
+1340626109,32.5311018,-97.3391041,Dutch Bros. Coffee,,,,,
+1340904793,33.7125448,-116.2373446,Dutch Bros. Coffee,,,,,
+1341575867,35.6574131,-105.9883607,Dutch Bros. Coffee,2841,Cerrillos Road,Santa Fe,NM,87507
+1342551983,32.9100044,-97.1896864,Dutch Bros. Coffee,8605,Davis Boulevard,North Richland Hills,TX,76182
+1344408127,36.2394484,-115.1267369,Dutch Bros. Coffee,1185,East Craig Road,North Las Vegas,NV,89030
+1344901218,45.2261924,-123.1848539,Dutch Bros. Coffee,,,,,
+1345303235,44.9310938,-123.2993333,Dutch Bros. Coffee,820,East Ellendale Avenue,Dallas,OR,97338
+1350297808,33.6246046,-112.3924982,Dutch Bros. Coffee,15432,West Greenway Road,Surprise,AZ,85374
+1350610356,40.9823599,-111.9117538,Dutch Bros. Coffee,,,,,
+1351003988,32.2490379,-110.8490752,Dutch Bros. Coffee,6725,,,,
+1352437672,29.6926274,-98.4536348,Dutch Bros. Coffee,,,,,
+1354264270,47.0558718,-122.2954017,Dutch Bros. Coffee,22022,East Meridian,Graham,WA,98338
+1355429957,41.0664715,-111.9729200,Dutch Bros. Coffee,475,North Main Street,Layton,UT,
+1356294728,33.2139718,-96.7334522,Dutch Bros. Coffee,1401,N Custer Rd,McKinney,TX,75071
+1356774119,29.6472995,-95.6508146,Dutch Bros. Coffee,,,,,
+1358445134,43.6622502,-116.6626242,Dutch Bros. Coffee,,,,,
+1362937879,40.0001948,-86.0019598,Dutch Bros. Coffee,14560,Mundy Drive,Noblesville,IN,60606
+1363625448,35.5311428,-97.5653951,Dutch Bros. Coffee,5900,North May Avenue,Oklahoma City,OK,73112
+1363677386,36.1588388,-115.2389222,Dutch Bros. Coffee,6651,West Charleston Boulevard,Las Vegas,NV,89146
+1365646959,47.6645130,-117.1970737,Dutch Bros. Coffee,807,North Sullivan Road,Spokane Valley,WA,99037
+1366167947,31.8980612,-106.4317588,Dutch Bros. Coffee,,,,,
+1366478600,47.1686505,-122.5205230,Dutch Bros. Coffee,6229,Lake Grove Street Southwest,Lakewood,WA,98499
+1368031939,36.2054968,-121.1367729,Dutch Bros. Coffee,1023,Broadway Street,King City,CA,93930
+1368875131,37.5747745,-97.2449495,Dutch Bros. Coffee,,,,,
+1368909613,43.2281233,-123.3645285,Dutch Bros. Coffee,,,,,
+1372765257,33.4763658,-111.7018343,Dutch Bros. Coffee,,,,,
+1373714781,40.0316896,-111.7518047,Dutch Bros. Coffee,1138,West 800 South,Payson,UT,84651
+1378411171,36.0293243,-115.1180691,Dutch Bros. Coffee,8806,South Eastern Avenue,Las Vegas,NV,89123
+1379450004,32.5429196,-94.7385375,Dutch Bros. Coffee,309,East Loop 281,Longview,TX,75605
+1381162635,38.8404367,-104.7459611,Dutch Bros. Coffee,4420,Edison Avenue,Colorado Springs,CO,80915
+1381475411,36.8813909,-119.7486379,Dutch Bros. Coffee,,,,,
+1384196318,36.1693324,-115.2064543,Dutch Bros. Coffee,326,South Decatur Boulevard,Las Vegas,NV,89107
+1387098246,46.3189558,-119.9863644,Dutch Bros. Coffee,,,,,
+1388422512,32.6731349,-114.6250466,Dutch Bros. Coffee,3002,South 4th Avenue,Yuma,AZ,85364
+1390847574,36.5146107,-87.3039406,Dutch Bros. Coffee,,,,,
+1391741042,38.9259540,-94.3920811,Dutch Bros. Coffee,,,,,
+1392153582,36.3107021,-86.6059568,Dutch Bros. Coffee,,,,,
+1392894602,39.7256883,-121.8341132,Dutch Bros. Coffee,,,,,
+1394844211,35.1873102,-101.9198244,Dutch Bros. Coffee,,,,,
+1395136571,35.1120081,-106.5160178,Dutch Bros. Coffee,2501,Juan Tabo Boulevard Northeast,Albuquerque,NM,87112
+1409869861,34.7355404,-86.6367142,Dutch Bros. Coffee,4314,University Drive Northwest,,,
+1409908369,35.0579989,-106.6234080,Dutch Bros. Coffee,2070,Gibson Boulevard Southeast,Albuquerque,NM,87106
+1409983629,33.0224123,-96.5144992,Dutch Bros. Coffee,,,,,
+1410160922,37.6664306,-120.9937288,Dutch Bros. Coffee,,,,,
+1413142482,40.1860557,-122.1972617,Dutch Bros. Coffee,796,Trinity Ave,,,
+1413185746,32.9183340,-96.5146365,Dutch Bros. Coffee,,,,,
+1414475839,36.2397741,-115.1582938,Dutch Bros. Coffee,1170,West Craig Road,North Las Vegas,NV,89032
+1414980399,37.7350769,-97.4618650,Dutch Bros,2860,North Maize Road,Wichita,KS,67205
+1417974364,40.5082123,-111.9890797,Dutch Bros. Coffee,4122,West 13400 South,Riverton,UT,84096
+1419296986,42.2186815,-122.7363506,Dutch Bros. Coffee,1910,Highway 99,Ashland,OR,97520
+1420069823,26.1903739,-97.7127506,Dutch Bros. Coffee,1601,West Harrison Avenue,Harlingen,TX,78550
+1420251200,33.2185052,-96.8853180,Dutch Bros. Coffee,651,University Dr,,,
+1421212150,33.2309868,-96.7931050,Dutch Bros. Coffee,520,South Preston Road,,,
+1421501476,35.6201688,-117.6703557,Dutch Bros. Coffee,213,South China Lake Boulevard,Ridgecrest,CA,93555
+1425707829,41.3070797,-112.0186750,Dutch Bros. Coffee,1860,West 2700 North,Pleasant View,UT,84404
+1425758621,35.2097569,-106.6521522,Dutch Bros. Coffee,3617,New Mexico State Road 528 Northwest,Albuquerque,NM,87114
+1426285937,29.7042490,-95.5104685,Dutch Bros. Coffee,7128,Bellaire Boulevard,Houston,TX,77074-2001
+1429646868,37.5222214,-120.8629711,Dutch Bros. Coffee,1201,West Monte Vista Avenue,Turlock,CA,95382
+1431765169,34.4719206,-117.1905684,Dutch Bros. Coffee,21690,Bear Valley Road,Apple Valley,CA,92308
+1433622740,32.2359103,-110.9126994,Dutch Bros. Coffee,3700,East Speedway Boulevard,Tucson,AZ,85716
+1434168990,39.2501328,-94.5395247,Dutch Bros. Coffee,,,,,
+1434287948,37.7762649,-120.8532388,Dutch Bros. Coffee,,,,,
+1434609591,35.9888019,-86.5463764,Dutch Bros. Coffee,344,West Sam Ridley Parkway,Smyrna,TN,37167
+1441743765,29.5310009,-95.5092046,Dutch Bros. Coffee,10320,State Highway 6,Missouri City,TX,77459
+1442525517,38.4565078,-107.8667840,Dutch Bros. Coffee,,,,,
+1443203143,39.8421867,-105.0560605,Dutch Bros. Coffee,5385,West 80th Avenue,Arvada,CO,80003
+1443282383,32.9881658,-97.2360266,Dutch Bros. Coffee,,,,,
+1443604808,34.8940152,-117.0044511,Dutch Bros. Coffee,1440,East Main Street,Barstow,CA,92311
+1444740221,40.5211046,-104.9909092,Dutch Bros. Coffee,,,,,
+1448079292,41.1871611,-111.9855969,Dutch Bros. Coffee,4177,Riverdale Road,Riverdale,UT,84405
+1448317440,33.1155931,-95.5949037,Dutch Bros. Coffee,,,,,
+1449259874,33.0459483,-97.0122194,Dutch Bros. Coffee,815,West Main Street,Lewisville,TX,75067
+1449276532,36.0615791,-95.9942986,Dutch Bros. Coffee,409,West 71st Street South,,,
+1450155141,40.4136285,-111.9085297,Dutch Bros. Coffee,3735,West 2150 North,Lehi,UT,84043
+1450418125,32.6650640,-114.4444774,Dutch Bros. Coffee,,,,,
+1450816981,33.2256126,-111.5636029,Dutch Bros. Coffee,38158,North Gantzel Road,San Tan Valley,AZ,85140
+1451522651,39.2467873,-94.5844869,Dutch Bros. Coffee,,,,,
+1454015101,35.3560910,-119.1813274,Dutch Bros. Coffee,75,Heath Road,City of Bakersfield,CA,93314
+1454337802,32.8542326,-97.1867440,Dutch Bros. Coffee,,,,,
+1456768516,34.5737397,-87.0164411,Dutch Bros. Coffee,1805,Beltline Road Southwest,Decatur,AL,35601
+1458564438,34.1024617,-117.3011137,Dutch Bros. Coffee,,,,,
+1459418680,29.6112993,-98.4688474,Dutch Bros. Coffee,18535,US Highway 281 North,San Antonio,TX,78258
+1460258832,30.6080975,-96.3106624,Dutch Bros. Coffee,2124,Texas Avenue South,College Station,TX,77840
+1461366639,32.4598465,-111.2155659,Dutch Bros. Coffee,,,,,
+1464212419,35.1644354,-101.9385821,Dutch Bros. Coffee,8749,Bent Tree Drive,Amarillo,TX,79119
+1464235447,35.8672423,-83.5681837,Dutch Bros. Coffee,,,,,
+1466069754,38.8298248,-121.2894747,Dutch Bros. Coffee,,Whitney Ranch Parkway,Rocklin,,
+1466380777,37.6604203,-113.0706921,Dutch Bros. Coffee,977,South Main Street,Cedar City,UT,84720
+1466381682,37.1240840,-113.5284281,Dutch Bros. Coffee,907,North 2720 East,Saint George,UT,84790
+1466382283,37.1233543,-113.6271739,Dutch Bros. Coffee,855,North Daybreak Drive,Saint George,UT,84770
+1466382843,41.2446918,-111.9723883,Dutch Bros. Coffee,316,12th Street,Ogden,UT,84404
+1469175382,34.1345730,-117.3898427,Dutch Bros. Coffee,,,,,
+1469363064,36.5771436,-119.6282418,Dutch Bros. Coffee,,,,,
+1473772196,33.7469627,-117.0046953,Dutch Bros. Coffee,,,,,
+1475391093,45.4203525,-122.7862061,Dutch Bros. Coffee,13765,Southwest Pacific Highway,Tigard,OR,97223
+1475472126,47.2427575,-122.3574732,Dutch Bros. Coffee,5314,Pacific Highway East,Fife,WA,98424
+1476975150,39.7275688,-121.8008540,Dutch Bros. Coffee,,,,,
+1482858933,42.3583328,-122.8623460,Dutch Bros. Coffee,2832,Crater Lake Highway,Medford,OR,97504
+1486258711,33.2253531,-96.9816784,Dutch Bros. Coffee,11950,Highway 380,,,
+1486420942,33.2788335,-111.7548699,Dutch Bros. Coffee,3939,South Val Vista Drive,Gilbert,AZ,85297
+1489311858,39.2739831,-121.6611484,Dutch Bros. Coffee,9922,Live Oak Boulevard,Live Oak,CA,95953
+1493810016,31.7844005,-106.5063290,Dutch Bros. Coffee,,,,,
+1494142569,33.3163112,-111.6863791,Dutch Bros. Coffee,5503,South Power Road,Mesa,AZ,85212
+1495315448,38.9041195,-94.5290607,Dutch Bros. Coffee,12115,Blue Ridge Boulevard,Grandview,MO,64030
+1497178077,39.0348647,-94.3874128,Dutch Bros. Coffee,16400,East US 40,Kansas City,MO,64136
+1498018174,30.0177954,-81.3961839,Dutch Bros. Coffee,,,,,
+1498350108,41.5671849,-87.5093062,Dutch Bros. Coffee,8032,Calumet Avenue,Munster,IN,46321
+1499150614,33.0278213,-97.0714330,Dutch Bros. Coffee,3125,Long Prairie Road,,,
+1501453170,32.8475560,-97.0994229,Dutch Bros. Coffee,714,North Industrial Boulevard,Euless,TX,76039
+1503782536,29.6519085,-98.4506008,Dutch Bros. Coffee,,,,,
+1504055048,38.2032416,-85.7640109,Dutch Bros. Coffee,3145,South 3rd Street,Louisville,KY,40214
+1504463397,31.6896967,-106.2634065,Dutch Bros. Coffee,12221,Eastlake Boulevard,El Paso,TX,79928
+1504712618,31.6823140,-106.2033883,Dutch Bros. Coffee,13790,Horizon Boulevard,,,
+1511791128,28.4134139,-81.2424114,Dutch Bros. Coffee,10609,Narcoossee Road,Orlando,FL,32832
+1518988237,38.6640907,-121.2908420,Dutch Bros. Coffee,,,,,
+1524277530,29.3791325,-98.6394960,Dutch Bros. Coffee,5422,Southwest Loop 410,San Antonio,TX,78227
+1525866788,42.0527603,-124.2856939,Dutch Bros. Coffee,747,Chetco Avenue,Brookings,OR,97415
+1526831315,35.9886867,-96.1119339,Dutch Bros. Coffee,,,,,
+1528327013,32.2920020,-106.7841000,Dutch Bros. Coffee,1475,South Valley Drive,Las Cruces,NM,88005
+1529505321,34.7767581,-82.3073555,Dutch Bros. Coffee,203,South Main Street,Mauldin,SC,29662
+1530903361,29.5200086,-98.4487458,Dutch Bros. Coffee,2633,Nacogdoches Road,San Antonio,TX,78217
+1532932899,38.8059605,-104.7579446,Dutch Bros. Coffee,,,,,
+1533597241,38.7958975,-121.3250488,Dutch Bros. Coffee,1478,Blue Oaks Boulevard,Roseville,CA,95747
+1533641258,34.6618491,-86.4841098,Dutch Bros. Coffee,6565,Highway 431 South,Owens Cross Roads,AL,35763
+1535752589,37.4641418,-121.1751546,Dutch Bros. Coffee,,,,,
+1535967996,37.8466723,-85.9449914,Dutch Bros. Coffee,705,North Dixie Boulevard,Radcliff,KY,40160
+1537763495,37.9612244,-121.9838346,Dutch Bros. Coffee,4672,Clayton Road,Concord,CA,94521
+1538422119,40.6203103,-111.8932614,Dutch Bros. Coffee,123,West 7200 South,Midvale,UT,84047
+1540669324,37.5944050,-120.9796813,Dutch Bros. Coffee,1010,East Whitmore Avenue,Ceres,CA,95307
+1540905332,38.8838401,-121.2932999,Dutch Bros. Coffee,95,Lincoln Boulevard,,,95648
+1541281006,32.8609746,-79.7978289,Dutch Bros. Coffee,1173,SC-41,Mount Pleasant,SC,29466
+1544390882,37.7808384,-121.2527339,Dutch Bros. Coffee,1413,South Airport Way,Manteca,CA,95337
+1544398147,37.6105335,-120.9738099,Dutch Bros. Coffee,1424,Herndon Road,Modesto,CA,95351
+1546585241,29.5782195,-95.5804591,Dutch Bros. Coffee,,,,,
+1548647545,29.6812043,-95.6431224,Dutch Bros. Coffee,,,,,
+1549790483,30.0238207,-95.5192683,Dutch Bros. Coffee,,,,,
+1550445372,40.3131913,-111.7026450,Dutch Bros. Coffee,865,North State Street,Orem,UT,84057
+1550657433,30.1683085,-93.2467480,Dutch Bros. Coffee,1775,Country Club Road,Lake Charles,Louisiana,70605
+1550900482,29.9148144,-95.6865813,Dutch Bros. Coffee,9415,Barker Cypress Road,Cypress,TX,77433
+1552944573,36.0816481,-119.0437263,Dutch Bros. Coffee,,,,,
+1553488013,39.0765813,-108.5155486,Dutch Bros. Coffee,498,Sparn Street,Grand Junction,CO,81501
+1556466120,29.6639377,-95.0928847,Dutch Bros. Coffee,9304,Spencer Highway,La Porte,TX,77571
+1557406237,32.7216823,-97.1466583,Dutch Bros. Coffee,2309,West Park Row Drive,Pantego,TX,76013
+1559227159,36.6439078,-93.2243196,Dutch Bros. Coffee,,,,,
+1562633815,33.4935392,-112.2693977,Dutch Bros. Coffee,9707,West Indian School Road,Phoenix,AZ,85037
+1564714393,32.7236980,-97.1141346,Dutch Bros. Coffee,,,,,
+1564739964,36.5762485,-87.3155603,Dutch Bros. Coffee,,,,,
+1565033724,35.4934959,-97.5457986,Dutch Bros. Coffee,,,,,
+1567186565,32.7502516,-96.4437992,Dutch Bros. Coffee,870,North FM 548,Forney,TX,75126
+1567533859,33.7617647,-117.8343399,Dutch Bros. Coffee,1819,North Tustin Avenue,Santa Ana,CA,92705
+1568666007,45.6179090,-122.5233967,Dutch Bros. Coffee,14514,Southeast Mill Plain Boulevard,Vancouver,WA,98684
+1568984796,34.5788479,-112.3613850,Dutch Bros. Coffee,,,,,
+1569179753,32.8454426,-96.5959601,Dutch Bros. Coffee,5801,Broadway Boulevard,Garland,,
+1569552760,33.7134661,-112.1368488,Dutch Bros. Coffee,3580,West Happy Valley Road,Glendale,AZ,85310
+1574757697,36.2781241,-95.8272486,Dutch Bros. Coffee,13202,East 86th Street North,Owasso,Ok,74055
+1575568720,39.9454906,-104.9397211,Dutch Bros. Coffee,,,,,
+1575687680,40.1104223,-88.2189651,Dutch Bros. Coffee,809,West Green Street,Urbana,IL,61801
+1575984914,39.0360510,-95.7602747,Dutch Bros. Coffee,,,,,
+1580332934,35.8093524,-78.8186537,Dutch Bros. Coffee,,,,,
+1585305115,32.1483182,-110.9345773,Dutch Bros. Coffee,2510,East Drexel Road,Tucson,AZ,85706
+10384843,39.7577344,-121.8443507,Dutch Bros. Coffee,,,,,
