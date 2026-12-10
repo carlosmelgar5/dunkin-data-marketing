@@ -2,7 +2,7 @@
 
 Research question (working): **Which local economic and competitive factors explain Dunkin's price differences between stores, and where is it priced above or below the local market?**
 
-All files are in `data/raw/`. Re-create them with:
+Raw data is split by teammate: Patrick's datasets (#1-13) are in `data/raw/patrick/`, Sairaj's (#14) in `data/raw/sairaj/`. Paths in the table are relative to the owner's folder. Re-create Patrick's with:
 
 ```
 .venv/Scripts/python analysis/00_download_sources.py        # everything except store pages
@@ -11,7 +11,7 @@ All files are in `data/raw/`. Re-create them with:
 
 ## Summary table
 
-| # | Dataset | What it gives us | Level | File(s) in `data/raw/` | Downloaded | Link for citation |
+| # | Dataset | What it gives us | Level | File(s) in `data/raw/<owner>/` | Downloaded | Link for citation |
 |---|---|---|---|---|---|---|
 | 1 | Drive Thru Index: Dunkin' store pages | Price of a Medium Original Blend, 5-item basket price and % vs. typical Dunkin', full menu (~200 items), street address, ZIP, latitude/longitude | Store (~10,000) | `drivethruindex/dunkin_stores_2026-12-10.csv`, `drivethruindex/dunkin_menu_items_2026-12-10.csv.gz`, `drivethruindex/dunkin_store_urls.txt` | 2026-12-10 | https://drivethruindex.com/brands/dunkin |
 | 2 | Drive Thru Index: city pages | Same store prices plus the site's "Possible deal" flag and basket index (100 = Dunkin' national median) | Store, in multi-store cities | `drivethruindex/dunkin_city_page_rows_2026-12-10.csv` | 2026-12-10 | https://drivethruindex.com/prices |
@@ -26,6 +26,7 @@ All files are in `data/raw/`. Re-create them with:
 | 11 | Vaghul & Zipperer, historical U.S. minimum wage data | State and city minimum wage history (through 2022-2023 only; use for history, not current rates) | State, city | `minimum_wage/*_Changes.xlsx` | 2026-12-10 | https://github.com/benzipperer/historicalminwage |
 | 12 | OpenStreetMap via Overpass API | Locations of Starbucks, Tim Hortons, Krispy Kreme, Dutch Bros (competitor distance and density); Dunkin' for cross-checking | Point | `osm/osm_<brand>_us.csv` | 2026-12-10 | https://www.openstreetmap.org/copyright (data © OpenStreetMap contributors, ODbL) |
 | 13 | Pilot file (ChatGPT-assembled from Drive Thru Index city pages) | 466 coffee prices in 5 cities; superseded by #1-2 | Store | not copied; kept outside the repo | 2026-12-08 | https://drivethruindex.com/prices/massachusetts/boston (and the other 4 city pages) |
+| 14 | **Sairaj:** Dunkin' vs. Starbucks neighborhood study (All The Places store locations, weekly run of 2026-11-28, CC0; Census ACS 2020-2024 by ZIP) | 3,330 Dunkin' and Starbucks stores with drive-thru flag and Starbucks ownership, 846 ZIPs with income and transit use, plus his statistical tests | Store, ZIP; 5 metros (Boston, NYC, Chicago, Miami, LA) | `Dunkin vs Starbucks Data.xlsx`, `Dunkin vs Starbucks Neighborhoods.csv` | 2026-12-10 (received) | https://alltheplaces.xyz/ |
 
 ## Citation lines for the last slide
 
@@ -34,6 +35,7 @@ All files are in `data/raw/`. Re-create them with:
 - U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area.
 - U.S. Department of Labor, Wage and Hour Division, State Minimum Wage Laws (updated November 5, 2026); California DIR, Fast Food Minimum Wage FAQ.
 - © OpenStreetMap contributors, available under the Open Database License.
+- All The Places (https://alltheplaces.xyz/), store locations run of 2026-11-28, CC0.
 
 ## Notes on each source
 
