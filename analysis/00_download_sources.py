@@ -1,4 +1,4 @@
-"""Download every external dataset into data/raw/. Safe to re-run; skips files that exist.
+"""Download every external dataset into data/raw/patrick/. Safe to re-run; skips files that exist.
 
 Run from the repo root:  .venv/Scripts/python analysis/00_download_sources.py
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import requests
 
-RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
+RAW = Path(__file__).resolve().parents[1] / "data" / "raw" / "patrick"
 UA = {"User-Agent": "MKTG6428-student-project (Northeastern University)"}
 
 

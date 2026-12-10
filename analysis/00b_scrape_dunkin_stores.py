@@ -3,7 +3,7 @@
 Step 1: the 44 Dunkin' state pages (/brands/dunkin/<state>) list a link to every store.
 Step 2: each store page carries schema.org JSON-LD with the address, ZIP, coordinates and full menu.
 
-Outputs (data/raw/drivethruindex/):
+Outputs (data/raw/patrick/drivethruindex/):
   dunkin_store_urls.txt                  every store page URL
   dunkin_stores_<date>.csv               one row per store: location, coffee price, 5-item basket
   dunkin_menu_items_<date>.csv.gz        one row per store x menu item (about 200 items a store)
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import requests
 
-RAW = Path(__file__).resolve().parents[1] / "data" / "raw" / "drivethruindex"
+RAW = Path(__file__).resolve().parents[1] / "data" / "raw" / "patrick" / "drivethruindex"
 RAW.mkdir(parents=True, exist_ok=True)
 RUN = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
 URLS = RAW / "dunkin_store_urls.txt"
