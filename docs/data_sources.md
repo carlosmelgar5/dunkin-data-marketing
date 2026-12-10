@@ -2,7 +2,7 @@
 
 Research question (working): **Which local economic and competitive factors explain Dunkin's price differences between stores, and where is it priced above or below the local market?**
 
-Raw data is split by teammate: Patrick's datasets (#1-13) are in `data/raw/patrick/`, Sairaj's (#14) in `data/raw/sairaj/`. Paths in the table are relative to the owner's folder. Re-create Patrick's with:
+Raw data is split by teammate: Patrick's datasets (#1-13) are in `data/raw/patrick/`, Sairaj's (#14) in `data/raw/sairaj/`. Paths in the table are relative to the owner's folder. Sairaj's results are re-created in R with `analysis/coffee_divide_analysis.R` (see `analysis/README.md`). Re-create Patrick's with:
 
 ```
 .venv/Scripts/python analysis/00_download_sources.py        # everything except store pages
@@ -26,7 +26,7 @@ Raw data is split by teammate: Patrick's datasets (#1-13) are in `data/raw/patri
 | 11 | Vaghul & Zipperer, historical U.S. minimum wage data | State and city minimum wage history (through 2022-2023 only; use for history, not current rates) | State, city | `minimum_wage/*_Changes.xlsx` | 2026-12-10 | https://github.com/benzipperer/historicalminwage |
 | 12 | OpenStreetMap via Overpass API | Locations of Starbucks, Tim Hortons, Krispy Kreme, Dutch Bros (competitor distance and density); Dunkin' for cross-checking | Point | `osm/osm_<brand>_us.csv` | 2026-12-10 | https://www.openstreetmap.org/copyright (data © OpenStreetMap contributors, ODbL) |
 | 13 | Pilot file (ChatGPT-assembled from Drive Thru Index city pages) | 466 coffee prices in 5 cities; superseded by #1-2 | Store | not copied; kept outside the repo | 2026-12-08 | https://drivethruindex.com/prices/massachusetts/boston (and the other 4 city pages) |
-| 14 | **Sairaj:** Dunkin' vs. Starbucks neighborhood study (All The Places store locations, weekly run of 2026-11-28, CC0; Census ACS 2020-2024 by ZIP) | 3,330 Dunkin' and Starbucks stores with drive-thru flag and Starbucks ownership, 846 ZIPs with income and transit use, plus his statistical tests | Store, ZIP; 5 metros (Boston, NYC, Chicago, Miami, LA) | `Dunkin vs Starbucks Data.xlsx`, `Dunkin vs Starbucks Neighborhoods.csv` | 2026-12-10 (received) | https://alltheplaces.xyz/ |
+| 14 | **Sairaj:** Dunkin' vs. Starbucks neighborhood study (All The Places store locations, weekly run of 2026-11-28, CC0; Census ACS 2020-2024 by ZIP) | 3,240 Dunkin' and Starbucks stores with drive-thru flag and Starbucks ownership, 846 ZIPs with income and transit use, plus his statistical tests. Variables and definitions: `docs/coffee_divide_data_description.md` | Store, ZIP; 5 metros (Boston, NYC, Chicago, Miami, LA) | `Dunkin vs Starbucks Data.xlsx`, `Dunkin vs Starbucks Neighborhoods.csv`; raw inputs `alltheplaces/*.geojson`, `census_acs/acs5_2024_zcta.json`, `zip_lookup/zip_lookup.csv` | 2026-12-10 (corrected version) | https://alltheplaces.xyz/ |
 
 ## Citation lines for the last slide
 
