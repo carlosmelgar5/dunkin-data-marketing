@@ -6,5 +6,5 @@ Each teammate's raw data lives in their own folder. Record where each file came 
 
 | Folder | Owner | What it holds |
 |---|---|---|
-| `patrick/` | Patrick | Dunkin' store prices and menus (Drive Thru Index), Census ACS and Gazetteer, BEA cost of living, minimum wages, OpenStreetMap competitor locations. Re-create with `analysis/00_download_sources.py` and `analysis/00b_scrape_dunkin_stores.py`. |
-| `sairaj/` | Sairaj | Dunkin' vs. Starbucks neighborhood study for Boston, New York, Chicago, Miami and Los Angeles (All The Places store locations + Census ACS by ZIP), with his analysis. See `sairaj/README.md`. |
+| `patrick/` | Patrick | Optional extra context: Drive Thru Index city/state price summaries, extra Census ACS tables (age, per capita income, rent, home value, poverty, education, employment) and Gazetteer land areas, BEA cost of living, minimum wages, OpenStreetMap locations of Tim Hortons, Krispy Kreme and Dutch Bros. Re-create with `analysis/00_download_sources.py`. |
+| `sairaj/` | Sairaj | Dunkin' vs. Starbucks neighborhood study for Boston, New York, Chicago, Miami and Los Angeles: raw All The Places store files, Census ACS by ZIP and a ZIP lookup, plus the analysis workbook and CSV. Re-create the results with `analysis/coffee_divide_analysis.R`. See `sairaj/README.md`. |

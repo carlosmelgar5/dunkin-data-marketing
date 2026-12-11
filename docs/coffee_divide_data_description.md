@@ -1,0 +1,120 @@
+# Data description: Dunkin' vs. Starbucks across neighborhood income
+
+Study owner: Sairaj. Data files: `data/raw/sairaj/`. R code: `analysis/coffee_divide_analysis.R`.
+
+## Research question
+
+Does Dunkin' have a stronger presence relative to Starbucks in lower-income neighborhoods, and what does that say about each brand's segmentation and positioning?
+
+- **H1:** Dunkin's share of coffee stores (Dunkin' vs. Starbucks) is higher in lower-income neighborhoods than in higher-income ones, within each city.
+- **H2:** Dunkin' drive-thrus are more common in lower-income neighborhoods.
+
+## Sources
+
+| Source | What we use | Date / version | License | Link | File |
+|---|---|---|---|---|---|
+| All The Places, spider `dunkin_us` | Every U.S. Dunkin' store from the brand's store locator: name, address, ZIP, latitude/longitude, store ref, drive-thru tag (10,589 stores) | Weekly run of 2026-11-28 | CC0 | https://alltheplaces.xyz/ | `alltheplaces/dunkin_us.geojson` |
+| All The Places, spider `starbucks_us` | Every U.S. Starbucks store: same fields plus ownership type, CO = company-operated, LS = licensed (16,704 stores) | Weekly run of 2026-11-28 | CC0 | https://alltheplaces.xyz/ | `alltheplaces/starbucks_us.geojson` |
+| U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, by ZIP Code Tabulation Area (ZCTA) | B19013_001E median household income, B01003_001E total population, B08301_001E workers 16+, B08301_010E workers who commute by public transit | 2024 release (2020-2024) | Public domain | https://api.census.gov/data/2024/acs/acs5 | `census_acs/acs5_2024_zcta.json` |
+| USPS ZIP list with county, from the Python package `zipcodes` | ZIP to county and place name, used only to decide which ZIPs belong to each city area | `zipcodes` 3.0.1, exported 2026-12-10 | MIT | https://github.com/seanpianka/zipcodes | `zip_lookup/zip_lookup.csv` |
+
+The Census file is the raw API response (a JSON table, first row = column names). It holds no API key.
+
+## Study area
+
+Five city areas, each defined by its core counties:
+
+| City area | Counties | Neighborhoods (ZIPs) | Residents | Dunkin' stores | Starbucks stores |
+|---|---|---:|---:|---:|---:|
+| Boston | Suffolk, Middlesex, Norfolk (MA) | 151 | 3,151,123 | 465 | 171 |
+| New York | The 5 boroughs | 180 | 8,474,690 | 629 | 281 |
+| Chicago | Cook County | 164 | 5,172,997 | 401 | 325 |
+| Miami | Miami-Dade County | 78 | 2,738,360 | 60 | 131 |
+| Los Angeles | Los Angeles County | 273 | 9,786,406 | 45 | 732 |
+| **Total** | | **846** | **29,323,576** | **1,600** | **1,640** |
+
+The mix is on purpose: Boston and New York are Dunkin's home markets, Chicago is a market it grew into, and Miami and LA are growth markets where Starbucks leads.
+
+## How the data was built
+
+1. **Neighborhoods.** One neighborhood = one ZIP (Census ZCTA) in a city area. ZIPs with fewer than 500 residents or no income estimate are dropped (airports, parks, office-only ZIPs). 846 ZIPs remain. 77 of them have no Dunkin' or Starbucks store.
+2. **Store matching.** Each store goes to the ZIP listed in its address.
+   - Listed ZIP is a neighborhood: the store stays there (3,180 stores).
+   - Listed ZIP is inside a city area but is not a neighborhood (business-only, under 500 residents or no income): the store goes to the nearest neighborhood center within 3 km, by straight-line distance (60 stores: 19 Dunkin', 41 Starbucks).
+   - Listed ZIP is outside the 5 city areas: the store is left out.
+   - Result: 3,240 stores (1,600 Dunkin', 1,640 Starbucks).
+3. **Income groups.** Inside each city, ZIPs are split into thirds (Low, Middle, High) by median household income, so each city is compared with itself. Cut points:
+
+| City area | Low: up to | Middle: up to | High: above |
+|---|---:|---:|---:|
+| Boston | $116,167 | $153,520 | $153,520 |
+| New York | $75,061 | $102,880 | $102,880 |
+| Chicago | $73,676 | $98,989 | $98,989 |
+| Miami | $63,275 | $85,200 | $85,200 |
+| Los Angeles | $80,143 | $106,903 | $106,903 |
+
+Income quintiles (1 = lowest fifth) are made the same way, within each city.
+
+## Files
+
+| File | Rows | What it is |
+|---|---:|---|
+| `Dunkin vs Starbucks Data.xlsx` | | Main file. Sheets: `README`, `Neighborhoods`, `Stores`, `Summary` (live formulas), `Statistical tests`, `Opportunities` |
+| `Dunkin vs Starbucks Neighborhoods.csv` | 846 | The `Neighborhoods` sheet as plain values |
+| `alltheplaces/*.geojson`, `census_acs/*.json`, `zip_lookup/*.csv` | | Raw inputs, unchanged. The R script starts from these |
+
+## Variables
+
+### Neighborhoods (one row per ZIP)
+
+| Column | Meaning | Source |
+|---|---|---|
+| ZIP | 5-digit ZIP, stored as text with leading zeros (`02121`) | ACS / USPS |
+| City area | Boston, New York, Chicago, Miami or Los Angeles | Built from county |
+| County, Place name | County and main place name of the ZIP | USPS list |
+| Population | Total residents | ACS B01003 |
+| Median household income ($) | Median household income. Above $250,000 is reported as 250,001 (Census top-code) | ACS B19013 |
+| Transit commute share | Workers who commute by public transit ÷ all workers | ACS B08301 |
+| Income group (within city) | Low / Middle / High third of income inside the city | Built |
+| Income quintile (1=lowest) | Fifth of income inside the city | Built |
+| Dunkin' stores, Starbucks stores, Total stores | Store counts after matching | All The Places |
+| Dunkin' share | Dunkin' ÷ (Dunkin' + Starbucks). 50% = equal. Blank if no stores | Built |
+| Dunkin' per 100k, Starbucks per 100k residents | Stores ÷ population × 100,000 | Built |
+| Expected Dunkin' stores (model) | Stores predicted by a Poisson model from income, transit use, Starbucks presence, city and population | Built |
+| Gap: expected minus actual | Above 0 = fewer Dunkin' stores than expected (possible white space) | Built |
+
+### Stores (one row per store)
+
+| Column | Meaning |
+|---|---|
+| Brand | Dunkin' or Starbucks |
+| Store ref | The brand's store ID. A Dunkin' ref is the same number as the store ID in Drive Thru Index (`.../dunkin-341685`), so it joins to Patrick's price data |
+| Store name, Street address, City (as listed), State, ZIP (as listed) | As listed by the brand |
+| Latitude, Longitude | Store location |
+| Drive-thru (Dunkin' only) | `yes` / `no` from the store locator (497 yes, 1,103 no). Starbucks has no drive-thru field in this data |
+| Starbucks ownership | CO = company-operated (1,104), LS = licensed, for example inside a Target or airport (536) |
+| Matched neighborhood ZIP, How matched | The ZIP used in the analysis, and whether it is the listed ZIP or the nearest neighborhood |
+| City area, Income group, Neighborhood median income ($) | Taken from the matched ZIP |
+| Distance to nearest Starbucks, miles (Dunkin' only) | Straight-line distance to the closest Starbucks |
+| Starbucks within ¼ mile? (Dunkin' only) | `yes` if that distance is ¼ mile or less (about a five-minute walk) |
+
+## How the data answers the question
+
+- **Dunkin' share by income group** shows the store mix in low vs. high-income neighborhoods (H1).
+- **Store-level logistic regression** (is the store a Dunkin'? on log income, city, transit use and population, errors clustered by ZIP) tests H1 with controls.
+- **Drive-thru flag** tests H2.
+- **Stores per 100k residents** and the **positioning index** (average income where a brand's stores are ÷ the city's average resident income × 100) show how each brand spreads across income levels.
+- **Distance to the nearest Starbucks** shows where the two brands compete head to head.
+
+## Limits of the data
+
+- **Locations, not sales.** We see where stores are, not who buys there or how much they sell.
+- **One snapshot.** Stores that opened or closed after 2026-11-28 are missed.
+- **ZIPs are large.** Some ZIPs mix rich and poor blocks. ZIPs and ZCTAs are close but not identical. Census tracts would be finer.
+- **ACS estimates have margins of error,** larger for small ZIPs. We use estimates only. Income above $250,000 is capped.
+- **One competitor.** Only Starbucks. The All The Places McDonald's U.S. file was broken (171 stores, mostly Florida), so it was not used.
+- **Commuter areas.** Stores in downtowns serve workers as well as residents. The analysis tests this by dropping the busiest business-district ZIPs and Manhattan.
+
+## Change log
+
+- **2026-12-10:** Corrected store matching. The first version had 3,330 stores. A bug also placed 90 stores whose listed ZIP is outside the 5 city areas (53 Dunkin', 37 Starbucks, most near the New York border) into the nearest neighborhood. These are now left out: 3,240 stores. Results keep the same direction. The files in `data/raw/sairaj/` are the corrected version.
