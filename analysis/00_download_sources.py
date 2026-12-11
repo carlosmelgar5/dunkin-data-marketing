@@ -2,8 +2,9 @@
 
 Run from the repo root:  .venv/Scripts/python analysis/00_download_sources.py
 
-Store-level Dunkin' prices are scraped separately by 00b_scrape_dunkin_stores.py.
-Sources and citation links are listed in docs/data_sources.md.
+Store locations and the ZIP-level income, population and commuting tables come from
+Sairaj's data in data/raw/sairaj/ (All The Places, Census ACS by ZCTA), so they are not
+downloaded here. Sources and citation links are listed in docs/data_sources.md.
 """
 import time
 import zipfile
@@ -30,7 +31,8 @@ def get(url, dest, **kw):
 
 def unzip(path):
     with zipfile.ZipFile(path) as z:
-        z.extractall(Path(path).parent)
+        names = [n for n in z.namelist() if not (Path(path).parent / n).exists()]
+        z.extractall(Path(path).parent, members=names)
 
 
 # 1. Drive Thru Index aggregate files (city, state, daily history)
@@ -42,15 +44,14 @@ for f in ["cities", "states", "history"]:
 #    ZIP code tabulation areas (860, matched on each store's ZIP), counties (050) and states (040).
 ACS = "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-{}.dat"
 TABLES = {
-    "b01003": "total population",
+    # b01003 population, b19013 median household income and b08301 commuting are in
+    # data/raw/sairaj/census_acs/acs5_2024_zcta.json
     "b01002": "median age",
-    "b19013": "median household income",
     "b19301": "per capita income",
     "b25064": "median gross rent",
     "b25077": "median home value",
     "b17001": "poverty status",
     "b15003": "educational attainment",
-    "b08301": "means of transportation to work",
     "b23025": "employment status",
 }
 for t in TABLES:
@@ -92,11 +93,11 @@ for f in ["StateMinimumWage_Changes.xlsx", "SubstateMinimumWage_Changes.xlsx",
           "FederalMinimumWage_Changes.xlsx", "FIPS_crosswalk.xlsx"]:
     get(MW.format(f), RAW / "minimum_wage" / f)
 
-# 6. Competitor locations from OpenStreetMap via the Overpass API
-#    Starbucks (Q37158), Tim Hortons (Q175106), Krispy Kreme (Q1192805), Dutch Bros (Q5317253),
-#    Dunkin' itself (Q847743) for coordinates. One query per brand to stay under Overpass limits.
-BRANDS = {"starbucks": "Q37158", "dunkin": "Q847743", "dutch_bros": "Q5317253",
-          "tim_hortons": "Q175106", "krispy_kreme": "Q1192805"}
+# 6. Other coffee and donut competitors from OpenStreetMap via the Overpass API
+#    Tim Hortons (Q175106), Krispy Kreme (Q1192805), Dutch Bros (Q5317253).
+#    Dunkin' and Starbucks come from All The Places in data/raw/sairaj/alltheplaces/.
+#    One query per brand to stay under Overpass limits.
+BRANDS = {"dutch_bros": "Q5317253", "tim_hortons": "Q175106", "krispy_kreme": "Q1192805"}
 for name, qid in BRANDS.items():
     q = f"""[out:csv(::id,::lat,::lon,name,"addr:housenumber","addr:street","addr:city","addr:state","addr:postcode";true;",")][timeout:600];
 area["ISO3166-1"="US"][admin_level=2]->.us;
