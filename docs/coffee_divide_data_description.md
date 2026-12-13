@@ -17,6 +17,7 @@ Does Dunkin' have a stronger presence relative to Starbucks in lower-income neig
 | All The Places, spider `starbucks_us` | Every U.S. Starbucks store: same fields plus ownership type, CO = company-operated, LS = licensed (16,704 stores) | Weekly run of 2026-11-28 | CC0 | https://alltheplaces.xyz/ | `alltheplaces/starbucks_us.geojson` |
 | U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, by ZIP Code Tabulation Area (ZCTA) | B19013_001E median household income, B01003_001E total population, B08301_001E workers 16+, B08301_010E workers who commute by public transit | 2024 release (2020-2024) | Public domain | https://api.census.gov/data/2024/acs/acs5 | `census_acs/acs5_2024_zcta.json` |
 | USPS ZIP list with county, from the Python package `zipcodes` | ZIP to county and place name, used only to decide which ZIPs belong to each city area | `zipcodes` 3.0.1, exported 2026-12-10 | MIT | https://github.com/seanpianka/zipcodes | `zip_lookup/zip_lookup.csv` |
+| U.S. Census Bureau, 2024 Gazetteer file for ZCTAs | Land area in square miles, used for population density in the k-means segments | 2024 | Public domain | https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html | `data/raw/patrick/census_gazetteer/2024_Gaz_zcta_national.txt` |
 
 The Census file is the raw API response (a JSON table, first row = column names). It holds no API key.
 
@@ -115,11 +116,12 @@ Income quintiles (1 = lowest fifth) are made the same way, within each city.
 
 ## How the data answers the question
 
-- **Dunkin' share by income group** shows the store mix in low vs. high-income neighborhoods (H1).
-- **Store-level logistic regression** (is the store a Dunkin'? on log income, city, transit use and population, errors clustered by ZIP) tests H1 with controls.
-- **Drive-thru flag** tests H2.
-- **Stores per 100k residents** and the **positioning index** (average income where a brand's stores are ÷ the city's average resident income × 100) show how each brand spreads across income levels.
-- **Distance to the nearest Starbucks** shows where the two brands compete head to head.
+The deck uses class methods only (`analysis/simple_analysis.R`, 10 cities):
+
+- **H1, regression with a 0/1 outcome:** is the store a Dunkin'? on income group + city. Each coefficient is a difference in Dunkin's share, with Bonferroni post-hoc tests and the same test in each city.
+- **H2, regression with a 0/1 outcome:** does the Dunkin' have a drive-thru? on income group + transit use + city.
+- **Income elasticity, log-log regression:** stores per 100k residents on income, by income fifth within each city. It shows whether each brand acts like a necessity (0 to 1) or a luxury (above 1).
+- **k-means segments:** neighborhoods grouped by income and population density (land area from the Census Gazetteer), then a target segment for Dunkin' growth.
 
 ## Limits of the data
 
