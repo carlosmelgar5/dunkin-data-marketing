@@ -49,7 +49,7 @@ The mix is on purpose: Boston and New York are Dunkin's home markets, Chicago is
 | Detroit | Wayne, Oakland (MI) | 134 | 3,075,196 | 63 | 119 |
 | **Total, all 10** | | **1,295** | **41,537,364** | **2,087** | **2,220** |
 
-The cleaned 10-city files are in `data/cleaned/` (`stores_10cities.csv`, `neighborhoods_10cities.csv`). The workbook in `data/raw/sairaj/` stays the 5-city version.
+The cleaned 10-city files are in `data/cleaned/` (`stores_10cities.csv`, `neighborhoods_10cities.csv`). The workbook in `data/raw/sairaj/` stays the 5-city version; the 10-city workbook with the class-method results is `data/cleaned/Coffee Divide 10 Cities.xlsx`.
 
 ## How the data was built
 

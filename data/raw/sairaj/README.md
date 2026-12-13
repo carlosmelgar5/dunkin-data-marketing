@@ -2,6 +2,8 @@
 
 Dunkin' vs. Starbucks across neighborhood income in 5 city areas (Boston, New York, Chicago, Miami, Los Angeles). Full data description, variable list and definitions: [`docs/coffee_divide_data_description.md`](../../../docs/coffee_divide_data_description.md).
 
+**For the deck, use the 10-city files:** `data/cleaned/Coffee Divide 10 Cities.xlsx` and the two `*_10cities.csv` files. The workbook here is the earlier 5-city version.
+
 **Updated 2026-12-10:** the xlsx and csv were replaced with the corrected version (3,240 stores, was 3,330). The first version wrongly placed 90 stores whose ZIP is outside the 5 city areas into a nearby neighborhood. See the change log in the data description.
 
 | File | Contents |
