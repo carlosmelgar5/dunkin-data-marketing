@@ -1,0 +1,95 @@
+"city_area","zip","zip_city","population","median_income","income_group","n_starbucks"
+"Los Angeles","90650","Norwalk",99900,100085,"Middle",7
+"Los Angeles","91606","North Hollywood",43559,66200,"Low",6
+"Los Angeles","90017","Los Angeles",30172,52717,"Low",6
+"Los Angeles","90805","Long Beach",92402,73415,"Low",5
+"Los Angeles","93536","Lancaster",73412,106903,"Middle",5
+"Los Angeles","91766","Pomona",69327,81991,"Middle",5
+"Los Angeles","90731","San Pedro",61944,76395,"Low",5
+"Los Angeles","90660","Pico Rivera",60272,88201,"Middle",5
+"Los Angeles","91731","El Monte",27620,62215,"Low",5
+"Los Angeles","91506","Burbank",18612,105955,"Middle",5
+"Los Angeles","90040","Los Angeles",11430,74472,"Low",5
+"Los Angeles","90255","Huntington Park",69349,64766,"Low",4
+"Los Angeles","90640","Montebello",61382,79625,"Low",4
+"Los Angeles","91702","Azusa",60903,92683,"Middle",4
+"Los Angeles","91801","Alhambra",53381,89156,"Middle",4
+"Los Angeles","91406","Van Nuys",51953,78429,"Low",4
+"Los Angeles","91767","Pomona",49152,79245,"Low",4
+"Los Angeles","90046","Los Angeles",48296,96250,"Middle",4
+"Los Angeles","91748","Rowland Heights",42463,83428,"Middle",4
+"Los Angeles","90501","Torrance",41787,92923,"Middle",4
+"Los Angeles","90802","Long Beach",40434,74510,"Low",4
+"Los Angeles","90020","Los Angeles",38994,61184,"Low",4
+"Los Angeles","90301","Inglewood",36060,65806,"Low",4
+"Los Angeles","91768","Pomona",34200,76041,"Low",4
+"Los Angeles","91773","San Dimas",33598,105338,"Middle",4
+"Los Angeles","90807","Long Beach",33101,103777,"Middle",4
+"Los Angeles","91803","Alhambra",27715,84311,"Middle",4
+"Los Angeles","90038","Los Angeles",27127,61454,"Low",4
+"Los Angeles","90710","Harbor City",26761,82478,"Middle",4
+"Los Angeles","91740","Glendora",26168,99083,"Middle",4
+"Los Angeles","90048","Los Angeles",21476,103495,"Middle",4
+"Los Angeles","91602","North Hollywood",20957,102914,"Middle",4
+"Los Angeles","91203","Glendale",16856,82364,"Middle",4
+"Los Angeles","91331","Pacoima",97608,84227,"Middle",3
+"Los Angeles","91342","Sylmar",93301,98118,"Middle",3
+"Los Angeles","93550","Palmdale",80645,62078,"Low",3
+"Los Angeles","91744","La Puente",76942,93557,"Middle",3
+"Los Angeles","90262","Lynwood",64235,75194,"Low",3
+"Los Angeles","90022","Los Angeles",60343,67967,"Low",3
+"Los Angeles","91770","Rosemead",58382,75000,"Low",3
+"Los Angeles","90034","Los Angeles",57075,105701,"Middle",3
+"Los Angeles","91304","Canoga Park",52474,90007,"Middle",3
+"Los Angeles","90723","Paramount",52050,75250,"Low",3
+"Los Angeles","90027","Los Angeles",46558,94521,"Middle",3
+"Los Angeles","90016","Los Angeles",46457,73516,"Low",3
+"Los Angeles","91765","Diamond Bar",44502,105565,"Middle",3
+"Los Angeles","93552","Palmdale",42639,85954,"Middle",3
+"Los Angeles","90242","Downey",40767,89075,"Middle",3
+"Los Angeles","90012","Los Angeles",37336,66860,"Low",3
+"Los Angeles","91007","Arcadia",33029,100705,"Middle",3
+"Los Angeles","91750","La Verne",32692,104195,"Middle",3
+"Los Angeles","91754","Monterey Park",32248,86331,"Middle",3
+"Los Angeles","90260","Lawndale",32075,87825,"Middle",3
+"Los Angeles","90606","Whittier",32057,100428,"Middle",3
+"Los Angeles","91321","Newhall",31989,91092,"Middle",3
+"Los Angeles","91303","Canoga Park",29805,74474,"Low",3
+"Los Angeles","91010","Duarte",27589,102705,"Middle",3
+"Los Angeles","91504","Burbank",27010,103835,"Middle",3
+"Los Angeles","91042","Tujunga",26928,85603,"Middle",3
+"Los Angeles","90303","Inglewood",22727,72815,"Low",3
+"Los Angeles","91202","Glendale",22504,96459,"Middle",3
+"Los Angeles","91201","Glendale",22394,82301,"Middle",3
+"Los Angeles","90670","Santa Fe Springs",17851,88872,"Middle",3
+"Los Angeles","91335","Reseda",74526,80143,"Low",2
+"Los Angeles","91402","Panorama City",65754,57369,"Low",2
+"Los Angeles","90026","Los Angeles",62692,87334,"Middle",2
+"Los Angeles","91343","North Hills",60783,81430,"Middle",2
+"Los Angeles","90004","Los Angeles",58484,64826,"Low",2
+"Los Angeles","90001","Los Angeles",56189,60767,"Low",2
+"Los Angeles","90002","Los Angeles",52122,59021,"Low",2
+"Los Angeles","90047","Los Angeles",50974,71664,"Low",2
+"Los Angeles","90018","Los Angeles",48745,62864,"Low",2
+"Los Angeles","91352","Sun Valley",46899,78239,"Low",2
+"Los Angeles","90057","Los Angeles",46629,44823,"Low",2
+"Los Angeles","90065","Los Angeles",44658,94784,"Middle",2
+"Los Angeles","91401","Van Nuys",39231,79552,"Low",2
+"Los Angeles","91104","Pasadena",35937,105958,"Middle",2
+"Los Angeles","91722","Covina",35099,102062,"Middle",2
+"Los Angeles","91325","Northridge",35062,87168,"Middle",2
+"Los Angeles","91206","Glendale",31961,89188,"Middle",2
+"Los Angeles","91607","Valley Village",31890,87874,"Middle",2
+"Los Angeles","91792","West Covina",30629,94817,"Middle",2
+"Los Angeles","90601","Whittier",30078,104052,"Middle",2
+"Los Angeles","90302","Inglewood",29003,73777,"Low",2
+"Los Angeles","90035","Los Angeles",29000,105013,"Middle",2
+"Los Angeles","90304","Inglewood",25430,64125,"Low",2
+"Los Angeles","90240","Downey",24853,101904,"Middle",2
+"Los Angeles","90404","Santa Monica",22978,95139,"Middle",2
+"Los Angeles","90717","Lomita",21482,94241,"Middle",2
+"Miami","33126","Miami",47307,58210,"Low",8
+"Miami","33174","Miami",35177,59185,"Low",3
+"Miami","33128","Miami",9475,42722,"Low",3
+"Miami","33183","Miami",33527,70218,"Middle",2
+"Miami","33127","Miami",26786,41230,"Low",2

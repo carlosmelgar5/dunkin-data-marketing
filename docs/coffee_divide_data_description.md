@@ -35,6 +35,21 @@ Five city areas, each defined by its core counties:
 
 The mix is on purpose: Boston and New York are Dunkin's home markets, Chicago is a market it grew into, and Miami and LA are growth markets where Starbucks leads.
 
+### 10-city version (added 2026-12-13)
+
+`analysis/coffee_divide_analysis.R` with `CITY_SET <- 10` (the default) adds five more city areas. The first five are unchanged. DC and Detroit include inner suburbs because the core county alone has too few stores (District of Columbia: 21 Dunkin'; Wayne County: 30).
+
+| City area | Counties | Neighborhoods (ZIPs) | Residents | Dunkin' stores | Starbucks stores |
+|---|---|---:|---:|---:|---:|
+| Philadelphia | Philadelphia County (PA) | 46 | 1,580,045 | 126 | 45 |
+| Washington DC | District of Columbia; Arlington, Alexandria (VA); Montgomery, Prince George's (MD) | 110 | 3,081,942 | 120 | 197 |
+| Atlanta | Fulton, DeKalb (GA) | 61 | 1,957,653 | 60 | 100 |
+| Tampa | Hillsborough, Pinellas (FL) | 98 | 2,518,952 | 118 | 119 |
+| Detroit | Wayne, Oakland (MI) | 134 | 3,075,196 | 63 | 119 |
+| **Total, all 10** | | **1,295** | **41,537,364** | **2,087** | **2,220** |
+
+The cleaned 10-city files are in `data/cleaned/` (`stores_10cities.csv`, `neighborhoods_10cities.csv`). The workbook in `data/raw/sairaj/` stays the 5-city version.
+
 ## How the data was built
 
 1. **Neighborhoods.** One neighborhood = one ZIP (Census ZCTA) in a city area. ZIPs with fewer than 500 residents or no income estimate are dropped (airports, parks, office-only ZIPs). 846 ZIPs remain. 77 of them have no Dunkin' or Starbucks store.
@@ -70,7 +85,7 @@ Income quintiles (1 = lowest fifth) are made the same way, within each city.
 | Column | Meaning | Source |
 |---|---|---|
 | ZIP | 5-digit ZIP, stored as text with leading zeros (`02121`) | ACS / USPS |
-| City area | Boston, New York, Chicago, Miami or Los Angeles | Built from county |
+| City area | Boston, New York, Chicago, Miami or Los Angeles (10-city version adds Philadelphia, Washington DC, Atlanta, Tampa, Detroit) | Built from county |
 | County, Place name | County and main place name of the ZIP | USPS list |
 | Population | Total residents | ACS B01003 |
 | Median household income ($) | Median household income. Above $250,000 is reported as 250,001 (Census top-code) | ACS B19013 |
@@ -118,3 +133,4 @@ Income quintiles (1 = lowest fifth) are made the same way, within each city.
 ## Change log
 
 - **2026-12-10:** Corrected store matching. The first version had 3,330 stores. A bug also placed 90 stores whose listed ZIP is outside the 5 city areas (53 Dunkin', 37 Starbucks, most near the New York border) into the nearest neighborhood. These are now left out: 3,240 stores. Results keep the same direction. The files in `data/raw/sairaj/` are the corrected version.
+- **2026-12-13:** Added a 10-city setting (`CITY_SET`) with Philadelphia, Washington DC, Atlanta, Tampa and Detroit: 4,307 stores in 1,295 ZIPs. The 5-city setting still reproduces the original results (19 of 19 checks match).

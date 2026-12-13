@@ -17,7 +17,12 @@
 #   - Open analysis/coffee_divide_analysis.R and click "Source"
 #     (Cmd + Shift + S on a Mac, Ctrl + Shift + S on Windows)
 #   - It takes about 1 minute. Results print in the Console and go to
-#     outputs/coffee_divide/. The log should end with "19 of 19 checks match."
+#     outputs/coffee_divide/ (5 cities) or outputs/coffee_divide_10cities/ (10 cities).
+#     In 5-city mode the log should end with "19 of 19 checks match."
+#
+# Which cities: set CITY_SET in section 0 below.
+#   5  = Boston, New York, Chicago, Miami, Los Angeles (the original study)
+#   10 = the 5 above plus Philadelphia, Washington DC, Atlanta, Tampa, Detroit
 #
 # Input files (all in data/raw/sairaj/):
 #   alltheplaces/dunkin_us.geojson, alltheplaces/starbucks_us.geojson,
@@ -36,9 +41,35 @@ library(sandwich)   # cluster-robust standard errors
 library(lmtest)     # coefficient tables with robust standard errors
 library(ggplot2)    # charts
 
+# ---- Choose the city set: 5 (original study) or 10 ----
+if (!exists("CITY_SET")) CITY_SET <- 10
+
+# City areas added in the 10-city version: state + county name as in zip_lookup.csv.
+# The original 5 are already marked in zip_lookup.csv's city_area column.
+# DC and Detroit include inner suburbs; the core county alone has too few stores.
+EXTRA_AREAS <- data.frame(
+  city_area = c("Philadelphia",
+                rep("Washington DC", 5),
+                rep("Atlanta", 2),
+                rep("Tampa", 2),
+                rep("Detroit", 2)),
+  state     = c("PA",
+                "DC", "VA", "VA", "MD", "MD",
+                "GA", "GA",
+                "FL", "FL",
+                "MI", "MI"),
+  county    = c("Philadelphia County",
+                "District of Columbia", "Arlington County", "Alexandria city",
+                "Montgomery County", "Prince George's County",
+                "Fulton County", "DeKalb County",
+                "Hillsborough County", "Pinellas County",
+                "Wayne County", "Oakland County"),
+  stringsAsFactors = FALSE
+)
+
 # Paths are relative to the repo root (the folder with dunkin-data-marketing.Rproj)
 DATA <- file.path("data", "raw", "sairaj")
-OUT  <- file.path("outputs", "coffee_divide")
+OUT  <- file.path("outputs", if (CITY_SET == 10) "coffee_divide_10cities" else "coffee_divide")
 if (!dir.exists(DATA)) {
   stop("Can't find ", DATA, ". Open dunkin-data-marketing.Rproj, or run ",
        "setwd() to the repo's top folder, then run this script again.")
@@ -46,7 +77,8 @@ if (!dir.exists(DATA)) {
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
 CITY_ORDER <- c("Boston", "New York", "Chicago", "Miami", "Los Angeles")
-ALL        <- "All 5 cities"
+if (CITY_SET == 10) CITY_ORDER <- c(CITY_ORDER, unique(EXTRA_AREAS$city_area))
+ALL        <- paste("All", length(CITY_ORDER), "cities")
 GROUPS     <- c("Low", "Middle", "High")
 DK_COLOR   <- "#E2621B"
 SB_COLOR   <- "#007A4D"
@@ -130,6 +162,14 @@ income$transit_share <- ifelse(!is.na(income$workers) & income$workers > 0,
 # 1c. ZIP-to-county lookup (USPS ZIP list), with our 5 city areas marked
 zl <- read.csv(file.path(DATA, "zip_lookup", "zip_lookup.csv"), colClasses = c(zip = "character"),
                na.strings = "", stringsAsFactors = FALSE)
+if (CITY_SET == 10) {
+  # Mark the ZIPs of the added city areas (county names compared without case: "Alexandria City")
+  for (k in seq_len(nrow(EXTRA_AREAS))) {
+    i <- which(zl$zip_state == EXTRA_AREAS$state[k] &
+               tolower(zl$zip_county) == tolower(EXTRA_AREAS$county[k]))
+    zl$city_area[i] <- EXTRA_AREAS$city_area[k]
+  }
+}
 
 section("1. Raw data")
 cat("Stores in files:", table(stores$brand), "(Dunkin', Starbucks)\n")
@@ -158,7 +198,8 @@ city_of_zip <- setNames(zl$city_area, zl$zip)    # NA = ZIP outside the 5 city a
 in_nb    <- !is.na(stores$zip5) & stores$zip5 %in% nb$zip
 known    <- !is.na(stores$zip5) & stores$zip5 %in% zl$zip
 own_city <- ifelse(known, unname(city_of_zip[stores$zip5]), "unknown")
-five_states <- c("MA", "NY", "FL", "IL", "CA")
+five_states <- c("MA", "NY", "FL", "IL", "CA")             # states of the city areas
+if (CITY_SET == 10) five_states <- c(five_states, unique(EXTRA_AREAS$state))
 
 stores$zip_assigned <- NA_character_
 stores$zip_match    <- NA_character_
@@ -168,7 +209,7 @@ stores$zip_match[in_nb]    <- "listed ZIP"
 # Rule: a store whose listed ZIP is outside the 5 city areas is left out
 outside <- !in_nb & (is.na(own_city) |
                      (own_city == "unknown" & !(stores$state_raw %in% five_states)))
-stores$zip_match[outside] <- "outside the 5 city areas"
+stores$zip_match[outside] <- "outside the city areas"
 
 # Rule: a store whose ZIP is inside a city area but is not a neighborhood
 # (business-only ZIP, under 500 residents, no income) goes to the nearest
@@ -489,11 +530,12 @@ p1 <- ggplot(share_group, aes(x = city_f, y = dunkin_share, fill = group_f)) +
   scale_y_continuous(labels = pct, limits = c(0, 1)) +
   labs(title = "Dunkin' share of coffee stores falls as neighborhood income rises",
        x = NULL, y = "Dunkin' share of Dunkin' + Starbucks stores")
-ggsave(file.path(OUT, "fig1_share_by_income.png"), p1, width = 10, height = 5.5, dpi = 200)
+ggsave(file.path(OUT, "fig1_share_by_income.png"), p1, width = if (CITY_SET == 10) 15 else 10,
+       height = 5.5, dpi = 200)
 
 # Fig 2: odds ratio when income doubles, by city (log scale)
 forest <- rbind(per_city[, c("city", "odds_ratio_income_x2", "ci_low", "ci_high")],
-                data.frame(city = "All 5 cities (M2)", models[2, c("odds_ratio_income_x2", "ci_low", "ci_high")]))
+                data.frame(city = paste(ALL, "(M2)"), models[2, c("odds_ratio_income_x2", "ci_low", "ci_high")]))
 forest$city_f <- factor(forest$city, levels = rev(forest$city))
 p2 <- ggplot(forest, aes(y = city_f)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
@@ -568,7 +610,9 @@ save_csv(st[, c("brand", "store_ref", "name", "street", "city_raw", "state_raw",
 
 
 # ---- 15. Check: do the R results match the numbers on our slides? -----------
+# The slide numbers are from the 5-city version, so this check runs only there.
 
+if (CITY_SET == 5) {
 check <- data.frame(
   item = c("Matched stores", "Dunkin' stores", "Starbucks stores", "Neighborhoods (ZIPs)",
            "Dunkin' share, low income", "Dunkin' share, high income", "Chi-square, all cities",
@@ -597,6 +641,10 @@ section("15. R results vs. the numbers on our slides")
 print(check[, c("item", "r_value", "deck_value", "result")], digits = 5, row.names = FALSE)
 cat("\n", sum(check$result == "OK"), "of", nrow(check), "checks match.\n")
 save_csv(check, "check_vs_slides.csv")
+} else {
+  section("15. Check vs. slides skipped")
+  cat("The slide numbers are from the 5-city version. Set CITY_SET <- 5 to run the check.\n")
+}
 
 sink()
 message("Done. Tables, charts and results_log.txt are in the '", OUT, "' folder.")
