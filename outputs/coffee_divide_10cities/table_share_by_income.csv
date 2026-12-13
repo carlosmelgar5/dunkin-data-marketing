@@ -1,0 +1,34 @@
+"city","income_group","dunkin","stores","dunkin_share"
+"Boston","Low",205,271,0.756457564575646
+"Boston","Middle",161,222,0.725225225225225
+"Boston","High",99,143,0.692307692307692
+"New York","Low",220,271,0.811808118081181
+"New York","Middle",192,257,0.747081712062257
+"New York","High",217,382,0.568062827225131
+"Chicago","Low",134,191,0.701570680628272
+"Chicago","Middle",137,251,0.545816733067729
+"Chicago","High",130,284,0.457746478873239
+"Miami","Low",22,59,0.372881355932203
+"Miami","Middle",21,53,0.39622641509434
+"Miami","High",17,79,0.215189873417722
+"Los Angeles","Low",22,235,0.0936170212765957
+"Los Angeles","Middle",11,243,0.0452674897119342
+"Los Angeles","High",12,299,0.040133779264214
+"Philadelphia","Low",41,53,0.773584905660377
+"Philadelphia","Middle",48,60,0.8
+"Philadelphia","High",37,58,0.637931034482759
+"Washington DC","Low",44,91,0.483516483516484
+"Washington DC","Middle",46,132,0.348484848484849
+"Washington DC","High",30,94,0.319148936170213
+"Atlanta","Low",15,26,0.576923076923077
+"Atlanta","Middle",20,53,0.377358490566038
+"Atlanta","High",25,81,0.308641975308642
+"Tampa","Low",43,86,0.5
+"Tampa","Middle",46,86,0.534883720930233
+"Tampa","High",29,65,0.446153846153846
+"Detroit","Low",15,34,0.441176470588235
+"Detroit","Middle",34,86,0.395348837209302
+"Detroit","High",14,62,0.225806451612903
+"All 10 cities","Low",761,1317,0.577828397873956
+"All 10 cities","Middle",716,1443,0.496188496188496
+"All 10 cities","High",610,1547,0.394311570782159
