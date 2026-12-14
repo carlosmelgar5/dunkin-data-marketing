@@ -1,0 +1,644 @@
+
+R version 4.6.1 (2026-06-24) -- "Happy Hop"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin23
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> stores <- read.csv("data/cleaned/stores_10cities.csv", stringsAsFactors = FALSE,
++                    colClasses = c(zip_assigned = "character", postcode_raw = "character",
++                                   store_ref = "character"))
+> zips   <- read.csv("data/cleaned/neighborhoods_10cities.csv", stringsAsFactors = FALSE,
++                    colClasses = c(zip = "character"))
+> OUT <- file.path("outputs", "simple")
+> dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
+> # Put cities and income groups in a fixed order so tables and charts read nicely
+> city_order  <- c("Boston", "New York", "Philadelphia", "Washington DC", "Chicago", "Detroit",
++                  "Atlanta", "Tampa", "Miami", "Los Angeles")
+> group_order <- c("Low", "Middle", "High")
+> stores$city_area    <- factor(stores$city_area, levels = city_order)
+> stores$income_group <- factor(stores$income_group, levels = group_order)
+> zips$city_area      <- factor(zips$city_area, levels = city_order)
+> zips$income_group   <- factor(zips$income_group, levels = group_order)
+> # 0/1 outcome: 1 = Dunkin', 0 = Starbucks. Its average is Dunkin's share of stores.
+> stores$is_dunkin <- as.integer(stores$brand == "Dunkin'")
+> # Same income groups with Middle as the reference, for the post-hoc comparisons
+> stores$income_group_mid <- relevel(stores$income_group, ref = "Middle")
+> # Transit use of each store's neighborhood (share of workers who commute by transit)
+> stores$transit_share <- zips$transit_share[match(stores$zip_assigned, zips$zip)]
+> DUNKIN_ORANGE   <- "#E2621B"
+> STARBUCKS_GREEN <- "#007A4D"
+> # Quick look at the data
+> str(stores)
+'data.frame':	4307 obs. of  19 variables:
+ $ brand           : chr  "Dunkin'" "Dunkin'" "Dunkin'" "Dunkin'" ...
+ $ store_ref       : chr  "364498" "362893" "356048" "353801" ...
+ $ name            : chr  "Dunkin Donuts" "Dunkin Donuts" "Dunkin Donuts" "Dunkin Donuts" ...
+ $ street          : chr  "1 Ronald Reagan Washington National Airport Access Road, National Hall Post" "3300 Wilson Boulevard" "70 N Glebe Rd" "Ronald Reagan Airport, 2401 Smith Blvd" ...
+ $ city_raw        : chr  "Arlington" "Arlington" "Arlington" "Arlington" ...
+ $ state_raw       : chr  "DC" "VA" "VA" "VA" ...
+ $ postcode_raw    : chr  "22202" "22201" "22203" "22202" ...
+ $ lat             : num  38.9 38.9 38.9 38.8 38.8 ...
+ $ lon             : num  -77 -77.1 -77.1 -77 -77 ...
+ $ drive_through   : chr  "no" "yes" "yes" "no" ...
+ $ ownership_type  : chr  NA NA NA NA ...
+ $ zip_assigned    : chr  "22202" "22201" "22203" "22202" ...
+ $ zip_match       : chr  "listed ZIP" "listed ZIP" "listed ZIP" "listed ZIP" ...
+ $ city_area       : Factor w/ 10 levels "Boston","New York",..: 4 4 4 4 4 4 4 4 4 4 ...
+ $ income_group    : Factor w/ 3 levels "Low","Middle",..: 2 3 2 2 2 2 3 2 3 2 ...
+ $ median_income   : int  133762 145000 140135 133762 133762 140135 145000 133762 245745 107941 ...
+ $ is_dunkin       : int  1 1 1 1 1 1 1 1 1 1 ...
+ $ income_group_mid: Factor w/ 3 levels "Middle","Low",..: 1 3 1 1 1 1 3 1 3 1 ...
+ $ transit_share   : num  0.197 0.198 0.146 0.197 0.197 ...
+> str(zips)
+'data.frame':	1295 obs. of  15 variables:
+ $ zip               : chr  "01431" "01432" "01450" "01460" ...
+ $ city_area         : Factor w/ 10 levels "Boston","New York",..: 1 1 1 1 1 1 1 1 1 1 ...
+ $ zip_county        : chr  "Middlesex County" "Middlesex County" "Middlesex County" "Middlesex County" ...
+ $ zip_city          : chr  "Ashby" "Ayer" "Groton" "Littleton" ...
+ $ population        : int  3211 8521 11356 10280 11697 6976 6820 2280 32618 39789 ...
+ $ median_income     : int  115598 101966 193292 149722 123911 122365 103801 136371 137094 82496 ...
+ $ transit_share     : num  0.00283 0.034461 0.014488 0.010948 0.000649 ...
+ $ income_group      : Factor w/ 3 levels "Low","Middle",..: 1 1 3 2 2 2 1 2 2 1 ...
+ $ n_dunkin          : int  0 2 3 3 1 1 2 0 5 5 ...
+ $ n_starbucks       : int  0 0 0 1 0 0 1 0 4 0 ...
+ $ dunkin_share      : num  NA 1 1 0.75 1 ...
+ $ dunkin_per_100k   : num  0 23.47 26.42 29.18 8.55 ...
+ $ starbucks_per_100k: num  0 0 0 9.73 0 ...
+ $ dunkin_expected   : num  0.387 0.998 1.275 1.611 1.406 ...
+ $ dunkin_gap        : num  0.387 -1.002 -1.725 -1.389 0.406 ...
+> table(stores$brand)        # how many stores of each brand
+
+  Dunkin' Starbucks 
+     2087      2220 
+> brand_by_city <- table(stores$city_area, stores$brand)
+> brand_by_city                                         # counts
+               
+                Dunkin' Starbucks
+  Boston            465       171
+  New York          629       281
+  Philadelphia      126        45
+  Washington DC     120       197
+  Chicago           401       325
+  Detroit            63       119
+  Atlanta            60       100
+  Tampa             118       119
+  Miami              60       131
+  Los Angeles        45       732
+> share_by_city <- prop.table(brand_by_city, margin = 1)  # margin = 1: each row adds up to 100%
+> round(share_by_city * 100, 1)                         # percent
+               
+                Dunkin' Starbucks
+  Boston           73.1      26.9
+  New York         69.1      30.9
+  Philadelphia     73.7      26.3
+  Washington DC    37.9      62.1
+  Chicago          55.2      44.8
+  Detroit          34.6      65.4
+  Atlanta          37.5      62.5
+  Tampa            49.8      50.2
+  Miami            31.4      68.6
+  Los Angeles       5.8      94.2
+> write.csv(as.data.frame.matrix(brand_by_city), file.path(OUT, "s1_stores_by_city.csv"))
+> png(file.path(OUT, "s1_share_by_city.png"), width = 1100, height = 600)
+> par(mar = c(5, 9, 6, 2))
+> barplot(t(share_by_city) * 100, horiz = TRUE, las = 1, col = c(DUNKIN_ORANGE, STARBUCKS_GREEN),
++         xlab = "Share of the city's Dunkin' + Starbucks stores (%)",
++         main = "Dunkin' vs. Starbucks share of stores, by city", legend.text = TRUE,
++         args.legend = list(x = "top", inset = -0.08, horiz = TRUE, xpd = TRUE, bty = "n"))
+> dev.off()
+null device 
+          1 
+> # 2a. Dunkin' share in each income group (the mean of the 0/1 outcome)
+> round(tapply(stores$is_dunkin, stores$income_group, mean) * 100, 1)
+   Low Middle   High 
+  57.8   49.6   39.4 
+> # 2b. Regression with a categorical predictor (Stats Foundation: "regression with 3 means").
+> # Low income is the reference group. city_area dummies compare each city with itself.
+> # income_groupMiddle / income_groupHigh = difference in Dunkin' share vs. Low income
+> # (0.10 = 10 percentage points), holding the city fixed.
+> h1 <- lm(is_dunkin ~ income_group + city_area, data = stores)
+> summary(h1)
+
+Call:
+lm(formula = is_dunkin ~ income_group + city_area, data = stores)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.81262 -0.39698  0.01915  0.36401  1.01915 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(>|t|)    
+(Intercept)             0.78878    0.01916  41.168  < 2e-16 ***
+income_groupMiddle     -0.06361    0.01665  -3.821 0.000135 ***
+income_groupHigh       -0.15761    0.01649  -9.557  < 2e-16 ***
+city_areaNew York      -0.01344    0.02262  -0.594 0.552530    
+city_areaPhiladelphia   0.02385    0.03746   0.637 0.524467    
+city_areaWashington DC -0.33700    0.02993 -11.259  < 2e-16 ***
+city_areaChicago       -0.15278    0.02375  -6.434 1.38e-10 ***
+city_areaDetroit       -0.35887    0.03668  -9.784  < 2e-16 ***
+city_areaAtlanta       -0.31291    0.03868  -8.090 7.68e-16 ***
+city_areaTampa         -0.22457    0.03307  -6.791 1.27e-11 ***
+city_areaMiami         -0.39180    0.03594 -10.902  < 2e-16 ***
+city_areaLos Angeles   -0.65031    0.02335 -27.854  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4344 on 4295 degrees of freedom
+Multiple R-squared:  0.2467,	Adjusted R-squared:  0.2448 
+F-statistic: 127.9 on 11 and 4295 DF,  p-value: < 2.2e-16
+
+> # 2c. Post-hoc: test all 3 pairs, Bonferroni-adjusted (multiple testing problem).
+> # The High - Middle pair comes from the same model with Middle as the reference.
+> h1_mid <- lm(is_dunkin ~ income_group_mid + city_area, data = stores)
+> h1_pairs <- data.frame(
++   comparison = c("Middle - Low", "High - Low", "High - Middle"),
++   difference = c(coef(h1)["income_groupMiddle"], coef(h1)["income_groupHigh"],
++                  coef(h1_mid)["income_group_midHigh"]),
++   p_raw      = c(summary(h1)$coefficients["income_groupMiddle", 4],
++                  summary(h1)$coefficients["income_groupHigh", 4],
++                  summary(h1_mid)$coefficients["income_group_midHigh", 4]),
++   row.names = NULL)
+> h1_pairs$p_bonferroni <- p.adjust(h1_pairs$p_raw, method = "bonferroni")
+> h1_pairs
+     comparison  difference        p_raw p_bonferroni
+1  Middle - Low -0.06361407 1.347397e-04 4.042190e-04
+2    High - Low -0.15761316 1.972882e-21 5.918647e-21
+3 High - Middle -0.09399909 4.796907e-09 1.439072e-08
+> # 2d. The same test in each city: High vs. Low income, Bonferroni across the 10 cities
+> h1_city <- do.call(rbind, lapply(city_order, function(cty) {
++   x   <- stores[stores$city_area == cty, ]
++   fit <- lm(is_dunkin ~ income_group, data = x)
++   s   <- tapply(x$is_dunkin, x$income_group, mean)
++   data.frame(city = cty, stores = nrow(x), low = unname(s["Low"]), middle = unname(s["Middle"]),
++              high = unname(s["High"]), high_minus_low = unname(coef(fit)["income_groupHigh"]),
++              p_raw = summary(fit)$coefficients["income_groupHigh", 4])
++ }))
+> h1_city$p_bonferroni <- p.adjust(h1_city$p_raw, method = "bonferroni")
+> h1_city
+            city stores        low     middle       high high_minus_low        p_raw p_bonferroni
+1         Boston    636 0.75645756 0.72522523 0.69230769    -0.06414987 1.623730e-01 1.000000e+00
+2       New York    910 0.81180812 0.74708171 0.56806283    -0.24374529 1.666616e-11 1.666616e-10
+3   Philadelphia    171 0.77358491 0.80000000 0.63793103    -0.13565387 1.052723e-01 1.000000e+00
+4  Washington DC    317 0.48351648 0.34848485 0.31914894    -0.16436755 2.119570e-02 2.119570e-01
+5        Chicago    726 0.70157068 0.54581673 0.45774648    -0.24382420 1.305756e-07 1.305756e-06
+6        Detroit    182 0.44117647 0.39534884 0.22580645    -0.21537002 3.364035e-02 3.364035e-01
+7        Atlanta    160 0.57692308 0.37735849 0.30864198    -0.26828110 1.409046e-02 1.409046e-01
+8          Tampa    237 0.50000000 0.53488372 0.44615385    -0.05384615 5.145912e-01 1.000000e+00
+9          Miami    191 0.37288136 0.39622642 0.21518987    -0.15769148 4.788946e-02 4.788946e-01
+10   Los Angeles    777 0.09361702 0.04526749 0.04013378    -0.05348324 8.584420e-03 8.584420e-02
+> write.csv(h1_pairs, file.path(OUT, "s2_h1_regression_pairs.csv"), row.names = FALSE)
+> write.csv(h1_city, file.path(OUT, "s2_h1_by_city.csv"), row.names = FALSE)
+> write.csv(round(summary(h1)$coefficients, 6), file.path(OUT, "s2_h1_regression_full.csv"))
+> dunkin_share <- tapply(stores$is_dunkin, list(stores$city_area, stores$income_group), mean)
+> write.csv(round(dunkin_share * 100, 1), file.path(OUT, "s2_dunkin_share_by_income.csv"))
+> png(file.path(OUT, "s2_dunkin_share_by_income.png"), width = 1400, height = 600)
+> barplot(t(dunkin_share) * 100, beside = TRUE, col = c("#8A3608", DUNKIN_ORANGE, "#F2A574"),
++         ylim = c(0, 100), ylab = "Dunkin' share of stores (%)",
++         main = "Dunkin' share of coffee stores by neighborhood income",
++         legend.text = c("Low income", "Middle income", "High income"),
++         args.legend = list(x = "topright", bty = "n"))
+> dev.off()
+null device 
+          1 
+> per_group <- aggregate(cbind(n_dunkin, n_starbucks, population) ~ income_group, data = zips, FUN = sum)
+> per_group$dunkin_per_100k    <- per_group$n_dunkin    / per_group$population * 100000
+> per_group$starbucks_per_100k <- per_group$n_starbucks / per_group$population * 100000
+> per_group
+  income_group n_dunkin n_starbucks population dunkin_per_100k starbucks_per_100k
+1          Low      761         556   16804833        4.528459           3.308572
+2       Middle      716         727   13779541        5.196109           5.275938
+3         High      610         937   10952990        5.569256           8.554742
+> write.csv(per_group, file.path(OUT, "s3_stores_per_100k.csv"), row.names = FALSE)
+> png(file.path(OUT, "s3_stores_per_100k.png"), width = 900, height = 600)
+> barplot(t(as.matrix(per_group[, c("dunkin_per_100k", "starbucks_per_100k")])), beside = TRUE,
++         names.arg = paste(per_group$income_group, "income"), col = c(DUNKIN_ORANGE, STARBUCKS_GREEN),
++         ylab = "Stores per 100,000 residents", main = "Stores per 100,000 residents, all 10 cities",
++         legend.text = c("Dunkin'", "Starbucks"), args.legend = list(x = "topleft", bty = "n"))
+> dev.off()
+null device 
+          1 
+> # =============================================================================
+> # SECTION 4 - H2: Are Dunkin' drive-thrus more common in lower-income areas?
+> #                                                           Owner: ____________
+> # =============================================================================
+> dunkin <- stores[stores$brand == "Dunkin'", ]
+> dunkin$drive_thru <- as.integer(dunkin$drive_through == "yes")   # 0/1 outcome
+> h2_table <- table(dunkin$income_group, dunkin$drive_through)
+> h2_table
+        
+          no yes
+  Low    448 313
+  Middle 404 312
+  High   442 168
+> round(prop.table(h2_table, margin = 1) * 100, 1)      # % of Dunkin' stores with a drive-thru
+        
+           no  yes
+  Low    58.9 41.1
+  Middle 56.4 43.6
+  High   72.5 27.5
+> # Regression with a 0/1 outcome: coefficients = difference in drive-thru share vs. Low income.
+> # transit_share controls for dense, walkable areas (New York has almost no drive-thrus).
+> h2 <- lm(drive_thru ~ income_group + transit_share + city_area, data = dunkin)
+> summary(h2)
+
+Call:
+lm(formula = drive_thru ~ income_group + transit_share + city_area, 
+    data = dunkin)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.99049 -0.31984 -0.00886  0.31788  1.15673 
+
+Coefficients:
+                         Estimate Std. Error t value Pr(>|t|)    
+(Intercept)             0.6072677  0.0261254  23.244  < 2e-16 ***
+income_groupMiddle     -0.0836983  0.0216803  -3.861 0.000117 ***
+income_groupHigh       -0.2429011  0.0233542 -10.401  < 2e-16 ***
+transit_share          -1.3351016  0.1035406 -12.894  < 2e-16 ***
+city_areaNew York       0.1204001  0.0410301   2.934 0.003378 ** 
+city_areaPhiladelphia   0.1486595  0.0402700   3.692 0.000229 ***
+city_areaWashington DC  0.0066677  0.0405253   0.165 0.869328    
+city_areaChicago        0.2337782  0.0270617   8.639  < 2e-16 ***
+city_areaDetroit        0.1060092  0.0540695   1.961 0.050058 .  
+city_areaAtlanta        0.4181182  0.0547844   7.632  3.5e-14 ***
+city_areaTampa          0.3969627  0.0419725   9.458  < 2e-16 ***
+city_areaMiami         -0.0004048  0.0548116  -0.007 0.994108    
+city_areaLos Angeles   -0.0448376  0.0622262  -0.721 0.471263    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.3956 on 2074 degrees of freedom
+Multiple R-squared:   0.34,	Adjusted R-squared:  0.3362 
+F-statistic: 89.02 on 12 and 2074 DF,  p-value: < 2.2e-16
+
+> h2_mid <- lm(drive_thru ~ income_group_mid + transit_share + city_area, data = dunkin)
+> h2_pairs <- data.frame(
++   comparison = c("Middle - Low", "High - Low", "High - Middle"),
++   difference = c(coef(h2)["income_groupMiddle"], coef(h2)["income_groupHigh"],
++                  coef(h2_mid)["income_group_midHigh"]),
++   p_raw      = c(summary(h2)$coefficients["income_groupMiddle", 4],
++                  summary(h2)$coefficients["income_groupHigh", 4],
++                  summary(h2_mid)$coefficients["income_group_midHigh", 4]),
++   row.names = NULL)
+> h2_pairs$p_bonferroni <- p.adjust(h2_pairs$p_raw, method = "bonferroni")
+> h2_pairs
+     comparison  difference        p_raw p_bonferroni
+1  Middle - Low -0.08369831 1.165858e-04 3.497573e-04
+2    High - Low -0.24290111 9.862434e-25 2.958730e-24
+3 High - Middle -0.15920279 7.292551e-13 2.187765e-12
+> # Drive-thru share by city (New York has almost none: dense city, people walk)
+> dt_by_city <- tapply(dunkin$drive_through == "yes", list(dunkin$city_area, dunkin$income_group), mean)
+> round(dt_by_city * 100)
+              Low Middle High
+Boston         41     39   29
+New York        6      6    5
+Philadelphia   54     46   30
+Washington DC  45     39   27
+Chicago        73     69   36
+Detroit        27     82   43
+Atlanta        80     80   92
+Tampa          91     93   83
+Miami          45     52   41
+Los Angeles    50     55   17
+> write.csv(h2_pairs, file.path(OUT, "s4_h2_regression_pairs.csv"), row.names = FALSE)
+> write.csv(round(summary(h2)$coefficients, 6), file.path(OUT, "s4_h2_regression_full.csv"))
+> write.csv(round(dt_by_city * 100, 1), file.path(OUT, "s4_drive_thru_by_income.csv"))
+> png(file.path(OUT, "s4_drive_thru_share.png"), width = 900, height = 600)
+> dt_all <- prop.table(h2_table, margin = 1)[, "yes"] * 100
+> barplot(dt_all, col = DUNKIN_ORANGE, ylim = c(0, 60), names.arg = paste(names(dt_all), "income"),
++         ylab = "% of Dunkin' stores with a drive-thru", main = "Dunkin' drive-thrus by neighborhood income")
+> text(seq(0.7, by = 1.2, length.out = 3), dt_all + 3, paste0(round(dt_all), "%"))
+> dev.off()
+null device 
+          1 
+> zips$income_fifth <- ave(zips$median_income, zips$city_area,
++                          FUN = function(x) cut(x, quantile(x, probs = 0:5 / 5),
++                                                include.lowest = TRUE, labels = FALSE))
+> zips$inc_x_pop <- as.numeric(zips$median_income) * zips$population   # as.numeric avoids integer overflow
+> cells <- aggregate(cbind(population, n_dunkin, n_starbucks, inc_x_pop) ~ city_area + income_fifth,
++                    data = zips, FUN = sum)
+> cells$income             <- cells$inc_x_pop / cells$population     # population-weighted income
+> cells$dunkin_per_100k    <- cells$n_dunkin    / cells$population * 100000
+> cells$starbucks_per_100k <- cells$n_starbucks / cells$population * 100000
+> nrow(cells)                                            # 50 groups
+[1] 50
+> el_dunkin    <- lm(log(dunkin_per_100k)    ~ log(income) + city_area, data = cells)
+> el_starbucks <- lm(log(starbucks_per_100k) ~ log(income) + city_area, data = cells)
+> summary(el_dunkin)
+
+Call:
+lm(formula = log(dunkin_per_100k) ~ log(income) + city_area, 
+    data = cells)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.62958 -0.13852 -0.00182  0.13079  0.59658 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(>|t|)    
+(Intercept)             -0.3815     1.3397  -0.285  0.77732    
+log(income)              0.2592     0.1129   2.296  0.02714 *  
+city_areaNew York       -0.5352     0.1832  -2.921  0.00577 ** 
+city_areaPhiladelphia   -0.4052     0.1947  -2.081  0.04409 *  
+city_areaWashington DC  -1.3261     0.1766  -7.507 4.36e-09 ***
+city_areaChicago        -0.5006     0.1836  -2.727  0.00953 ** 
+city_areaDetroit        -1.9707     0.1868 -10.547 5.54e-13 ***
+city_areaAtlanta        -1.4861     0.1824  -8.147 6.03e-10 ***
+city_areaTampa          -1.0088     0.1857  -5.431 3.19e-06 ***
+city_areaMiami          -1.7826     0.1882  -9.470 1.17e-11 ***
+city_areaLos Angeles    -3.3886     0.1811 -18.713  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.2789 on 39 degrees of freedom
+Multiple R-squared:  0.9373,	Adjusted R-squared:  0.9213 
+F-statistic: 58.33 on 10 and 39 DF,  p-value: < 2.2e-16
+
+> summary(el_starbucks)
+
+Call:
+lm(formula = log(starbucks_per_100k) ~ log(income) + city_area, 
+    data = cells)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1.08535 -0.15912  0.02736  0.21462  0.72861 
+
+Coefficients:
+                        Estimate Std. Error t value Pr(>|t|)    
+(Intercept)            -14.89852    1.95880  -7.606 3.20e-09 ***
+log(income)              1.40268    0.16504   8.499 2.07e-10 ***
+city_areaNew York       -0.01457    0.26786  -0.054  0.95691    
+city_areaPhiladelphia    0.36380    0.28473   1.278  0.20891    
+city_areaWashington DC   0.25693    0.25826   0.995  0.32595    
+city_areaChicago         0.70106    0.26843   2.612  0.01272 *  
+city_areaDetroit         0.21387    0.27318   0.783  0.43842    
+city_areaAtlanta         0.24884    0.26671   0.933  0.35655    
+city_areaTampa           0.59519    0.27156   2.192  0.03443 *  
+city_areaMiami           0.69897    0.27521   2.540  0.01519 *  
+city_areaLos Angeles     0.85365    0.26476   3.224  0.00255 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4078 on 39 degrees of freedom
+Multiple R-squared:  0.7282,	Adjusted R-squared:  0.6585 
+F-statistic: 10.45 on 10 and 39 DF,  p-value: 2.73e-08
+
+> # Is the difference between the two elasticities significant? Interaction (brand x log income)
+> long <- rbind(data.frame(city_area = cells$city_area, income = cells$income, brand = "Dunkin'",
++                          per_100k = cells$dunkin_per_100k),
++               data.frame(city_area = cells$city_area, income = cells$income, brand = "Starbucks",
++                          per_100k = cells$starbucks_per_100k))
+> long$brand <- factor(long$brand, levels = c("Dunkin'", "Starbucks"))
+> el_both <- lm(log(per_100k) ~ log(income) * brand + city_area * brand, data = long)
+> summary(el_both)$coefficients["log(income):brandStarbucks", ]
+    Estimate   Std. Error      t value     Pr(>|t|) 
+1.143501e+00 1.999533e-01 5.718840e+00 1.889314e-07 
+> el_table <- data.frame(
++   brand      = c("Dunkin'", "Starbucks", "Difference (Starbucks - Dunkin')"),
++   elasticity = c(coef(el_dunkin)[["log(income)"]], coef(el_starbucks)[["log(income)"]],
++                  coef(el_both)[["log(income):brandStarbucks"]]),
++   p_value    = c(summary(el_dunkin)$coefficients["log(income)", 4],
++                  summary(el_starbucks)$coefficients["log(income)", 4],
++                  summary(el_both)$coefficients["log(income):brandStarbucks", 4]))
+> el_table$ci_low  <- c(confint(el_dunkin)["log(income)", 1], confint(el_starbucks)["log(income)", 1], NA)
+> el_table$ci_high <- c(confint(el_dunkin)["log(income)", 2], confint(el_starbucks)["log(income)", 2], NA)
+> el_table
+                             brand elasticity      p_value     ci_low   ci_high
+1                          Dunkin'  0.2591751 2.713577e-02 0.03085045 0.4874997
+2                        Starbucks  1.4026758 2.071063e-10 1.06884567 1.7365059
+3 Difference (Starbucks - Dunkin')  1.1435007 1.889314e-07         NA        NA
+> by_fifth <- aggregate(cbind(population, n_dunkin, n_starbucks) ~ income_fifth, data = cells, FUN = sum)
+> by_fifth$dunkin_per_100k    <- by_fifth$n_dunkin    / by_fifth$population * 100000
+> by_fifth$starbucks_per_100k <- by_fifth$n_starbucks / by_fifth$population * 100000
+> by_fifth
+  income_fifth population n_dunkin n_starbucks dunkin_per_100k starbucks_per_100k
+1            1   10359789      451         286        4.353371           2.760674
+2            2    9212476      447         394        4.852116           4.276809
+3            3    8499307      443         467        5.212190           5.494566
+4            4    7476091      400         495        5.350390           6.621107
+5            5    5989701      346         578        5.776582           9.649897
+> write.csv(el_table, file.path(OUT, "s5_income_elasticity.csv"), row.names = FALSE)
+> write.csv(cells, file.path(OUT, "s5_elasticity_groups.csv"), row.names = FALSE)
+> write.csv(by_fifth, file.path(OUT, "s5_stores_per_100k_by_fifth.csv"), row.names = FALSE)
+> png(file.path(OUT, "s5_income_elasticity.png"), width = 900, height = 600)
+> plot(by_fifth$income_fifth, by_fifth$starbucks_per_100k, type = "b", pch = 19, lwd = 3,
++      col = STARBUCKS_GREEN, ylim = c(0, max(by_fifth$starbucks_per_100k) * 1.15), xaxt = "n",
++      xlab = "Neighborhood income, fifths within each city (1 = lowest)",
++      ylab = "Stores per 100,000 residents",
++      main = sprintf("Income elasticity: Starbucks %.2f, Dunkin' %.2f",
++                     coef(el_starbucks)[["log(income)"]], coef(el_dunkin)[["log(income)"]]))
+> lines(by_fifth$income_fifth, by_fifth$dunkin_per_100k, type = "b", pch = 19, lwd = 3, col = DUNKIN_ORANGE)
+> axis(1, at = 1:5)
+> legend("topleft", legend = c("Starbucks", "Dunkin'"), col = c(STARBUCKS_GREEN, DUNKIN_ORANGE),
++        lwd = 3, pch = 19, bty = "n")
+> dev.off()
+null device 
+          1 
+> gaz <- read.delim("data/raw/patrick/census_gazetteer/2024_Gaz_zcta_national.txt",
++                   colClasses = c(GEOID = "character"))
+> zips$land_sqmi <- gaz$ALAND_SQMI[match(zips$zip, gaz$GEOID)]
+> zips$density   <- zips$population / zips$land_sqmi
+> summary(zips$density)
+     Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
+8.933e+00 2.769e+03 5.761e+03 1.253e+04 1.337e+04 1.728e+05 
+> basis <- scale(cbind(log_income = log(zips$median_income), log_density = log(zips$density)))
+> start <- rbind(c(-1,  1),    # 1: lower income, dense
++                c( 1,  1),    # 2: higher income, dense
++                c(-1, -1),    # 3: lower income, less dense
++                c( 1, -1))    # 4: higher income, less dense
+> km <- kmeans(basis, centers = start, algorithm = "Lloyd", iter.max = 100)
+> km$iter
+[1] 24
+> round(km$centers, 2)                         # segment centers in standard deviations
+  log_income log_density
+1      -1.27        0.68
+2       0.57        0.79
+3      -0.25       -0.26
+4       1.04       -1.26
+> zips$segment <- km$cluster
+> seg_names <- c("City, lower income", "City, higher income",
++                "Suburbs, middle income", "Outer suburbs, high income")
+> # Profile each segment: who lives there, and how much of each brand is there
+> seg <- aggregate(cbind(population, n_dunkin, n_starbucks) ~ segment, data = zips, FUN = sum)
+> seg$name               <- seg_names[seg$segment]
+> seg$zips               <- as.vector(table(zips$segment))
+> seg$median_income      <- as.vector(tapply(zips$median_income, zips$segment, median))
+> seg$median_density     <- as.vector(tapply(zips$density, zips$segment, median))
+> seg$dunkin_per_100k    <- seg$n_dunkin    / seg$population * 100000
+> seg$starbucks_per_100k <- seg$n_starbucks / seg$population * 100000
+> seg$dunkin_share       <- seg$n_dunkin / (seg$n_dunkin + seg$n_starbucks)
+> stores$segment <- zips$segment[match(stores$zip_assigned, zips$zip)]
+> dk <- stores[stores$brand == "Dunkin'", ]
+> seg$drive_thru_share   <- as.vector(tapply(dk$drive_through == "yes", dk$segment, mean))
+> seg$zips_starbucks_no_dunkin <- as.vector(tapply(zips$n_dunkin == 0 & zips$n_starbucks > 0, zips$segment, sum))
+> seg
+  segment population n_dunkin n_starbucks                       name zips median_income median_density
+1       1   12443235      505         350         City, lower income  280         57683      14218.459
+2       2   10539721      708         780        City, higher income  325        115360      14064.646
+3       3   13200737      585         711     Suburbs, middle income  425         83911       4254.464
+4       4    5353671      289         379 Outer suburbs, high income  265        141050       1320.175
+  dunkin_per_100k starbucks_per_100k dunkin_share drive_thru_share zips_starbucks_no_dunkin
+1        4.058430           2.812773    0.5906433        0.3069307                       51
+2        6.717445           7.400575    0.4758065        0.1016949                       85
+3        4.431571           5.386063    0.4513889        0.6717949                      100
+4        5.398165           7.079255    0.4326347        0.5986159                       63
+> # Targeting: where is the target segment (3) under-served by Dunkin'?
+> s3 <- aggregate(cbind(population, n_dunkin, n_starbucks) ~ city_area, data = zips[zips$segment == 3, ], FUN = sum)
+> s3$dunkin_per_100k    <- s3$n_dunkin    / s3$population * 100000
+> s3$starbucks_per_100k <- s3$n_starbucks / s3$population * 100000
+> s3[order(s3$dunkin_per_100k), ]
+       city_area population n_dunkin n_starbucks dunkin_per_100k starbucks_per_100k
+10   Los Angeles    3482355       15         251        0.430743           7.207766
+9          Miami    1275500       30          46        2.352019           3.606429
+7        Atlanta    1290966       40          45        3.098455           3.485762
+6        Detroit    1367473       43          68        3.144486           4.972676
+4  Washington DC     876750       39          32        4.448246           3.649843
+8          Tampa    1808166       89          92        4.922114           5.088028
+5        Chicago    1931379      171         124        8.853778           6.420283
+2       New York     201132       19           8        9.446533           3.977487
+3   Philadelphia     336334       37          12       11.000969           3.567882
+1         Boston     630682      102          33       16.172968           5.232431
+> # Simple sizing scenario (not a forecast): segment 3 in Dunkin's growth markets at the
+> # Dunkin' density that Tampa and Chicago already have in the same segment
+> growth <- c("Los Angeles", "Miami", "Atlanta", "Detroit")
+> g3 <- s3[s3$city_area %in% growth, ]
+> sizing <- data.frame(
++   benchmark = c("Today", "At Tampa's density", "At Chicago's density"),
++   dunkin_per_100k = c(sum(g3$n_dunkin) / sum(g3$population) * 100000,
++                       s3$dunkin_per_100k[s3$city_area == "Tampa"],
++                       s3$dunkin_per_100k[s3$city_area == "Chicago"]))
+> sizing$dunkin_stores <- sizing$dunkin_per_100k * sum(g3$population) / 100000
+> sizing$new_stores    <- sizing$dunkin_stores - sum(g3$n_dunkin)
+> sizing
+             benchmark dunkin_per_100k dunkin_stores new_stores
+1                Today        1.725929      128.0000     0.0000
+2   At Tampa's density        4.922114      365.0385   237.0385
+3 At Chicago's density        8.853778      656.6222   528.6222
+> # Target ZIPs: segment 3, Starbucks already there (proven coffee demand), no Dunkin'
+> targets <- zips[zips$segment == 3 & zips$n_dunkin == 0 & zips$n_starbucks > 0,
++                 c("zip", "city_area", "zip_city", "population", "median_income", "n_starbucks")]
+> targets <- targets[order(-targets$n_starbucks, -targets$population), ]
+> nrow(targets); sum(targets$population)
+[1] 100
+[1] 3545227
+> head(targets, 15)
+       zip   city_area        zip_city population median_income n_starbucks
+1243 91505 Los Angeles         Burbank      31744        109953          11
+1190 91107 Los Angeles        Pasadena      32316        126449           6
+653  33602       Tampa           Tampa      21452         97320           6
+1270 91766 Los Angeles          Pomona      69327         81991           5
+1156 90731 Los Angeles       San Pedro      61944         76395           5
+1143 90660 Los Angeles     Pico Rivera      60272         88201           5
+1218 91344 Los Angeles   Granada Hills      52890        119345           5
+1060 90040 Los Angeles     Los Angeles      11430         74472           5
+1141 90640 Los Angeles      Montebello      61382         79625           4
+1236 91406 Los Angeles        Van Nuys      51953         78429           4
+1271 91767 Los Angeles          Pomona      49152         79245           4
+1066 90046 Los Angeles     Los Angeles      48296         96250           4
+1140 90638 Los Angeles       La Mirada      45933        109649           4
+1265 91748 Los Angeles Rowland Heights      42463         83428           4
+1129 90501 Los Angeles        Torrance      41787         92923           4
+> write.csv(seg, file.path(OUT, "s6_segments.csv"), row.names = FALSE)
+> write.csv(s3, file.path(OUT, "s6_segment3_by_city.csv"), row.names = FALSE)
+> write.csv(sizing, file.path(OUT, "s6_sizing.csv"), row.names = FALSE)
+> write.csv(targets, file.path(OUT, "s6_target_zips.csv"), row.names = FALSE)
+> write.csv(zips[, c("zip", "city_area", "zip_city", "median_income", "density", "segment")],
++           file.path(OUT, "s6_zip_segments.csv"), row.names = FALSE)
+> SEG_COLORS <- c("#8A3608", "#1F5F8B", "#E2A400", "#5E9C76")
+> png(file.path(OUT, "s6_segments_map.png"), width = 1000, height = 700)
+> plot(zips$median_income / 1000, zips$density, log = "xy", pch = 19, cex = 0.8,
++      col = adjustcolor(SEG_COLORS[zips$segment], 0.6),
++      xlab = "ZIP median household income ($ thousands, log scale)",
++      ylab = "People per square mile (log scale)",
++      main = "Four neighborhood segments (k-means on income and density)")
+> legend("bottomleft", legend = paste0(seq_along(seg_names), ". ", seg_names), col = SEG_COLORS,
++        pch = 19, bty = "n")
+> dev.off()
+null device 
+          1 
+> # =============================================================================
+> # SECTION 7 - Check: do the R results match the numbers on our slides?
+> # =============================================================================
+> check <- data.frame(item = character(), r_value = numeric(), slide_value = numeric(),
++                     tolerance = numeric(), stringsAsFactors = FALSE)
+> add <- function(item, r_value, slide_value, tolerance) {
++   check[nrow(check) + 1, ] <<- list(item, r_value, slide_value, tolerance)
++ }
+> s3row <- seg[seg$segment == 3, ]
+> add("Stores",                                nrow(stores), 4307, 0)
+> add("Neighborhoods (ZIPs)",                  nrow(zips), 1295, 0)
+> add("H1 Dunkin' share, Low income",          mean(stores$is_dunkin[stores$income_group == "Low"]), 0.5778, 0.001)
+> add("H1 Dunkin' share, High income",         mean(stores$is_dunkin[stores$income_group == "High"]), 0.3943, 0.001)
+> add("H1 regression: Middle - Low",           coef(h1)[["income_groupMiddle"]], -0.0636, 0.001)
+> add("H1 regression: High - Low",             coef(h1)[["income_groupHigh"]], -0.1576, 0.001)
+> add("H1 regression: High - Middle",          coef(h1_mid)[["income_group_midHigh"]], -0.0940, 0.001)
+> add("H1 cities with High < Low",             sum(h1_city$high_minus_low < 0), 10, 0)
+> add("H1 cities p < 0.05 (raw)",              sum(h1_city$p_raw < 0.05), 7, 0)
+> add("H1 cities p < 0.05 (Bonferroni)",       sum(h1_city$p_bonferroni < 0.05), 2, 0)
+> add("H2 drive-thru share, Low income",       mean(dunkin$drive_thru[dunkin$income_group == "Low"]), 0.4113, 0.001)
+> add("H2 drive-thru share, High income",      mean(dunkin$drive_thru[dunkin$income_group == "High"]), 0.2754, 0.001)
+> add("H2 regression: High - Low",             coef(h2)[["income_groupHigh"]], -0.2429, 0.001)
+> add("Income elasticity, Dunkin'",            coef(el_dunkin)[["log(income)"]], 0.259, 0.005)
+> add("Income elasticity, Starbucks",          coef(el_starbucks)[["log(income)"]], 1.403, 0.005)
+> add("Elasticity difference",                 coef(el_both)[["log(income):brandStarbucks"]], 1.144, 0.005)
+> add("Segment 1 ZIPs",                        seg$zips[1], 280, 0)
+> add("Segment 2 ZIPs",                        seg$zips[2], 325, 0)
+> add("Segment 3 ZIPs",                        seg$zips[3], 425, 0)
+> add("Segment 4 ZIPs",                        seg$zips[4], 265, 0)
+> add("Segment 3 Dunkin' per 100k",            s3row$dunkin_per_100k, 4.43, 0.01)
+> add("Segment 3 Starbucks per 100k",          s3row$starbucks_per_100k, 5.39, 0.01)
+> add("Segment 3 Dunkin' drive-thru share",    s3row$drive_thru_share, 0.672, 0.001)
+> add("Target ZIPs (seg. 3, Starbucks, no Dunkin')", nrow(targets), 100, 0)
+> add("Sizing: stores at Tampa's density",     sizing$dunkin_stores[2], 365, 1)
+> add("Sizing: stores at Chicago's density",   sizing$dunkin_stores[3], 657, 1)
+> check$result <- ifelse(abs(check$r_value - check$slide_value) <= check$tolerance + 1e-9, "OK", "DIFFERENT")
+> print(check, row.names = FALSE)
+                                        item       r_value slide_value tolerance result
+                                      Stores 4307.00000000   4307.0000     0.000     OK
+                        Neighborhoods (ZIPs) 1295.00000000   1295.0000     0.000     OK
+                H1 Dunkin' share, Low income    0.57782840      0.5778     0.001     OK
+               H1 Dunkin' share, High income    0.39431157      0.3943     0.001     OK
+                 H1 regression: Middle - Low   -0.06361407     -0.0636     0.001     OK
+                   H1 regression: High - Low   -0.15761316     -0.1576     0.001     OK
+                H1 regression: High - Middle   -0.09399909     -0.0940     0.001     OK
+                   H1 cities with High < Low   10.00000000     10.0000     0.000     OK
+                    H1 cities p < 0.05 (raw)    7.00000000      7.0000     0.000     OK
+             H1 cities p < 0.05 (Bonferroni)    2.00000000      2.0000     0.000     OK
+             H2 drive-thru share, Low income    0.41130092      0.4113     0.001     OK
+            H2 drive-thru share, High income    0.27540984      0.2754     0.001     OK
+                   H2 regression: High - Low   -0.24290111     -0.2429     0.001     OK
+                  Income elasticity, Dunkin'    0.25917505      0.2590     0.005     OK
+                Income elasticity, Starbucks    1.40267580      1.4030     0.005     OK
+                       Elasticity difference    1.14350074      1.1440     0.005     OK
+                              Segment 1 ZIPs  280.00000000    280.0000     0.000     OK
+                              Segment 2 ZIPs  325.00000000    325.0000     0.000     OK
+                              Segment 3 ZIPs  425.00000000    425.0000     0.000     OK
+                              Segment 4 ZIPs  265.00000000    265.0000     0.000     OK
+                  Segment 3 Dunkin' per 100k    4.43157075      4.4300     0.010     OK
+                Segment 3 Starbucks per 100k    5.38606291      5.3900     0.010     OK
+          Segment 3 Dunkin' drive-thru share    0.67179487      0.6720     0.001     OK
+ Target ZIPs (seg. 3, Starbucks, no Dunkin')  100.00000000    100.0000     0.000     OK
+           Sizing: stores at Tampa's density  365.03847877    365.0000     1.000     OK
+         Sizing: stores at Chicago's density  656.62217203    657.0000     1.000     OK
+> write.csv(check, file.path(OUT, "s7_check_vs_slides.csv"), row.names = FALSE)
+> cat("\n", sum(check$result == "OK"), "of", nrow(check), "checks match.\n")
+
+ 26 of 26 checks match.
+> cat("\nDone. Tables and charts are in", OUT, "\n")
+
+Done. Tables and charts are in outputs/simple 
+> 
