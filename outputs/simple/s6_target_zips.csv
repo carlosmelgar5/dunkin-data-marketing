@@ -1,0 +1,101 @@
+"zip","city_area","zip_city","population","median_income","n_starbucks"
+"91505","Los Angeles","Burbank",31744,109953,11
+"91107","Los Angeles","Pasadena",32316,126449,6
+"33602","Tampa","Tampa",21452,97320,6
+"91766","Los Angeles","Pomona",69327,81991,5
+"90731","Los Angeles","San Pedro",61944,76395,5
+"90660","Los Angeles","Pico Rivera",60272,88201,5
+"91344","Los Angeles","Granada Hills",52890,119345,5
+"90040","Los Angeles","Los Angeles",11430,74472,5
+"90640","Los Angeles","Montebello",61382,79625,4
+"91406","Los Angeles","Van Nuys",51953,78429,4
+"91767","Los Angeles","Pomona",49152,79245,4
+"90046","Los Angeles","Los Angeles",48296,96250,4
+"90638","Los Angeles","La Mirada",45933,109649,4
+"91748","Los Angeles","Rowland Heights",42463,83428,4
+"90501","Los Angeles","Torrance",41787,92923,4
+"90802","Los Angeles","Long Beach",40434,74510,4
+"91768","Los Angeles","Pomona",34200,76041,4
+"91773","Los Angeles","San Dimas",33598,105338,4
+"91803","Los Angeles","Alhambra",27715,84311,4
+"90746","Los Angeles","Carson",27091,113364,4
+"90710","Los Angeles","Harbor City",26761,82478,4
+"91740","Los Angeles","Glendora",26168,99083,4
+"48377","Detroit","Novi",19816,83104,4
+"48084","Detroit","Troy",15960,107098,4
+"91331","Los Angeles","Pacoima",97608,84227,3
+"91342","Los Angeles","Sylmar",93301,98118,3
+"93550","Los Angeles","Palmdale",80645,62078,3
+"91744","Los Angeles","La Puente",76942,93557,3
+"91770","Los Angeles","Rosemead",58382,75000,3
+"91304","Los Angeles","Canoga Park",52474,90007,3
+"90723","Los Angeles","Paramount",52050,75250,3
+"90027","Los Angeles","Los Angeles",46558,94521,3
+"91367","Los Angeles","Woodland Hills",45889,108653,3
+"48307","Detroit","Rochester",44714,106576,3
+"91765","Los Angeles","Diamond Bar",44502,105565,3
+"93552","Los Angeles","Palmdale",42639,85954,3
+"90242","Los Angeles","Downey",40767,89075,3
+"91007","Los Angeles","Arcadia",33029,100705,3
+"91750","Los Angeles","La Verne",32692,104195,3
+"91754","Los Angeles","Monterey Park",32248,86331,3
+"91321","Los Angeles","Newhall",31989,91092,3
+"30305","Atlanta","Atlanta",28110,106907,3
+"91010","Los Angeles","Duarte",27589,102705,3
+"91504","Los Angeles","Burbank",27010,103835,3
+"48076","Detroit","Southfield",25405,90058,3
+"91202","Los Angeles","Glendale",22504,96459,3
+"91201","Los Angeles","Glendale",22394,82301,3
+"90670","Los Angeles","Santa Fe Springs",17851,88872,3
+"90755","Los Angeles","Signal Hill",11521,113512,3
+"30346","Atlanta","Atlanta",4411,95000,3
+"91335","Los Angeles","Reseda",74526,80143,2
+"30331","Atlanta","Atlanta",62567,62623,2
+"91343","Los Angeles","North Hills",60783,81430,2
+"91745","Los Angeles","Hacienda Heights",54351,109183,2
+"91352","Los Angeles","Sun Valley",46899,78239,2
+"90065","Los Angeles","Los Angeles",44658,94784,2
+"48127","Detroit","Dearborn Heights",39646,60742,2
+"91401","Los Angeles","Van Nuys",39231,79552,2
+"30344","Atlanta","Atlanta",35456,68380,2
+"91325","Los Angeles","Northridge",35062,87168,2
+"20784","Washington DC","Hyattsville",33831,86509,2
+"33183","Miami","Miami",33527,70218,2
+"48174","Detroit","Romulus",32211,67056,2
+"91206","Los Angeles","Glendale",31961,89188,2
+"91792","Los Angeles","West Covina",30629,94817,2
+"90601","Los Angeles","Whittier",30078,104052,2
+"48334","Detroit","Farmington",19618,102228,2
+"33018","Miami","Hialeah",57921,89639,1
+"33155","Miami","Miami",43983,81158,1
+"90032","Los Angeles","Los Angeles",43117,82292,1
+"90806","Los Angeles","Long Beach",41664,79208,1
+"33030","Miami","Homestead",37678,46202,1
+"91776","Los Angeles","San Gabriel",36952,82155,1
+"91340","Los Angeles","San Fernando",33424,85261,1
+"90222","Los Angeles","Compton",32340,78425,1
+"91746","Los Angeles","La Puente",28387,86567,1
+"91724","Los Angeles","Covina",28352,103163,1
+"91755","Los Angeles","Monterey Park",26810,76382,1
+"90249","Los Angeles","Gardena",26290,89712,1
+"90602","Los Angeles","Whittier",25905,68505,1
+"33703","Tampa","Saint Petersburg",25264,95224,1
+"91103","Los Angeles","Pasadena",25142,93660,1
+"48067","Detroit","Royal Oak",24868,112840,1
+"20903","Washington DC","Silver Spring",24815,80768,1
+"91106","Los Angeles","Pasadena",23910,90028,1
+"90068","Los Angeles","Los Angeles",21572,101630,1
+"91040","Los Angeles","Sunland",20821,98256,1
+"33760","Tampa","Clearwater",20501,69596,1
+"33184","Miami","Miami",19859,79784,1
+"90502","Los Angeles","Torrance",18467,94291,1
+"34695","Tampa","Safety Harbor",18098,95238,1
+"91723","Los Angeles","Covina",17733,94167,1
+"48033","Detroit","Southfield",17277,61016,1
+"48193","Detroit","Riverview",16119,74566,1
+"33154","Miami","Miami Beach",14572,89563,1
+"33182","Miami","Miami",12512,99385,1
+"60418","Chicago","Crestwood",10572,75752,1
+"19118","Philadelphia","Philadelphia",9978,109649,1
+"60195","Chicago","Schaumburg",4397,90174,1
+"90058","Los Angeles","Los Angeles",3585,37557,1

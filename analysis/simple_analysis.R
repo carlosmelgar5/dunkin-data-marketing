@@ -6,8 +6,8 @@
 # install) and the two cleaned files in data/cleaned/:
 #   stores_10cities.csv         one row per store (4,307 Dunkin' and Starbucks stores)
 #   neighborhoods_10cities.csv  one row per ZIP code (1,295 neighborhoods)
-# Both come from analysis/coffee_divide_analysis.R (10-city setting).
-# Section 6 also reads ZIP land area from the Census Gazetteer file in data/raw/patrick/.
+# Both are built from the raw files in data/raw/ by analysis/supplemental/coffee_divide_analysis.R.
+# Section 6 also reads ZIP land area from the Census Gazetteer file in data/raw/census_gazetteer/.
 #
 # Class methods only (MKTG 6428):
 #   - OLS regression for every test ("regression-first", Stats Foundation). A 0/1
@@ -318,7 +318,7 @@ dev.off()
 # The 4 starting centers are fixed at the four corners of the income x density map, so
 # everyone who runs this gets the same segments (like Radiant's fixed random seed).
 
-gaz <- read.delim("data/raw/patrick/census_gazetteer/2024_Gaz_zcta_national.txt",
+gaz <- read.delim("data/raw/census_gazetteer/2024_Gaz_zcta_national.txt",
                   colClasses = c(GEOID = "character"))
 zips$land_sqmi <- gaz$ALAND_SQMI[match(zips$zip, gaz$GEOID)]
 zips$density   <- zips$population / zips$land_sqmi

@@ -1,36 +1,52 @@
 # Analysis
 
-| Script | What it is | Output |
+All paths in the scripts are relative to the repo root. Open `dunkin-data-marketing.Rproj` in RStudio first (it sets the working folder), or run `setwd()` to the repo's top folder.
+
+| Script | Status | What it does | Reads | Writes |
+|---|---|---|---|---|
+| `simple_analysis.R` | **Final** | Every result in the deck and report, using class methods only. Base R, nothing to install. | `data/cleaned/*_10cities.csv`, `data/raw/census_gazetteer/` | `outputs/simple/` |
+| `supplemental/coffee_divide_analysis.R` | Supplemental | Builds the cleaned data from the raw files, then runs the earlier, fuller study (chi-square, logistic, Poisson). | `data/raw/` | `outputs/supplemental/` |
+| `supplemental/00_download_sources.py` | Supplemental | Downloads the datasets for the dropped store-price idea. Not used in the final analysis. | the web | `data/supplemental/price_research/` |
+
+## Final analysis: `simple_analysis.R`
+
+One section per question, each ending with a table (CSV) and a chart (PNG) in `outputs/simple/`:
+
+| Section | Question | Method |
 |---|---|---|
-| `simple_analysis.R` | **Start here. This is the analysis in our deck.** One section per teammate, base R only, class methods only. Reads `data/cleaned/`. | `outputs/simple/` |
-| `coffee_divide_analysis.R` | Builds the cleaned data from the raw files. Its extra tests (chi-square, logistic, Poisson) are earlier checks, not class methods, and are not used in the deck. | `outputs/coffee_divide_10cities/` or `outputs/coffee_divide/` |
-| `00_download_sources.py` | Downloads Patrick's optional extra data into `data/raw/patrick/`. Not needed for the main analysis. | `data/raw/patrick/` |
+| 1 | Who leads in each city? | Store counts and shares |
+| 2 | **H1:** Is Dunkin's share higher in lower-income ZIPs? | OLS on a 0/1 outcome (`is_dunkin ~ income_group + city_area`), Bonferroni pairwise tests, the same test in each city |
+| 3 | Which brand drives the change? | Stores per 100,000 residents by income group |
+| 4 | **H2:** Are Dunkin' drive-thrus more common in lower-income ZIPs? | OLS on a 0/1 outcome (`drive_thru ~ income_group + transit_share + city_area`) |
+| 5 | Income elasticity of store presence | Log-log regression on 50 groups (10 cities × income fifths), income × brand interaction |
+| 6 | Segmentation, targeting and sizing | k-means (k = 4) on standardized log income and log density; target ZIPs; density benchmarks |
+| 7 | Check | Compares 26 results with the numbers in the deck. Should print **"26 of 26 checks match"** |
 
-Install R (https://cran.r-project.org) and RStudio (https://posit.co/download/rstudio-desktop/), then double-click `dunkin-data-marketing.Rproj` in the repo's top folder. This sets the working folder to the repo root, so the scripts find their files.
+Each section ends with "YOUR TURN" prompts. The team used these to write the interpretation for the slides and report in their own words.
 
-## Simple analysis (`simple_analysis.R`)
+A full run's console output is saved in `outputs/simple/R_console_output.txt`.
 
-Open it and run it a few lines at a time (Ctrl + Enter) to read each result. Nothing to install. It uses only MKTG 6428 class methods: OLS regression for every test (the "Regression-First Framework" in *Stats Foundation*), Bonferroni post-hoc tests, log-log elasticity and k-means. Sections 1-6 each have an owner line to fill in:
+## Supplemental: `supplemental/coffee_divide_analysis.R`
 
-1. Who leads in each city: Dunkin' vs. Starbucks share
-2. H1: regression of "is it a Dunkin'?" (0/1) on income group + city, Bonferroni post-hoc tests, and the same test in each city
-3. Stores per 100,000 residents by income: which brand drives the change
-4. H2: regression of "has a drive-thru?" (0/1) on income group + transit use + city, Bonferroni post-hoc tests
-5. Income elasticity of each brand's store presence (log-log regression on income fifths within each city), with an interaction to test the difference
-6. k-means segments of neighborhoods (income x density) for targeting, with target ZIPs and a simple sizing scenario
-7. Check: compares the results with the numbers on the slides. It should end with **"26 of 26 checks match"**.
+The team's first study. It is still the script that **builds the cleaned data**: it reads the raw store and Census files, matches every store to a ZIP, assigns income groups and writes `data_stores.csv` and `data_neighborhoods.csv`, which are identical to `data/cleaned/stores_10cities.csv` and `neighborhoods_10cities.csv`.
 
-Each section saves tables (CSV) and a chart (PNG) to `outputs/simple/` and ends with **YOUR TURN** questions to answer in your own words for the slides. Section 6 also reads ZIP land area from `data/raw/patrick/census_gazetteer/2024_Gaz_zcta_national.txt`.
+Its tests (chi-square, logistic regression with ZIP-clustered errors, Poisson "white space" model, positioning index, head-to-head distances) reach the same conclusions as the final analysis but use methods outside the course, so they are not in the deck or report.
 
-## Full study (`coffee_divide_analysis.R`)
+Set `CITY_SET` before sourcing it to choose the cities:
 
-Click **Source**. The first run installs 4 packages (`jsonlite`, `sandwich`, `lmtest`, `ggplot2`); a run takes about 1 minute. Data description: `docs/coffee_divide_data_description.md`.
+```r
+CITY_SET <- 10; source("analysis/supplemental/coffee_divide_analysis.R")  # default: 4,307 stores, 1,295 ZIPs
+CITY_SET <- 5;  source("analysis/supplemental/coffee_divide_analysis.R")  # original 5 cities: 3,240 stores, 846 ZIPs
+```
 
-**City set:** `CITY_SET` near the top of section 0.
+Outputs go to `outputs/supplemental/coffee_divide_10cities/` or `coffee_divide_5cities/`. In 5-city mode the log ends with "19 of 19 checks match" (against the first draft deck). Needs `jsonlite`, `sandwich`, `lmtest` and `ggplot2` (installed automatically if missing).
 
-- `10` (default): Boston, New York, Chicago, Miami, Los Angeles, Philadelphia, Washington DC, Atlanta, Tampa, Detroit. 4,307 stores in 1,295 ZIPs. Output: `outputs/coffee_divide_10cities/`. Its `data_*.csv` files are the ones copied to `data/cleaned/`.
-- `5`: the original 5 cities, 3,240 stores in 846 ZIPs. Output: `outputs/coffee_divide/`. The log ends with **"19 of 19 checks match"**, which means the results equal the numbers in Sairaj's sample deck. To run it without editing the file: `CITY_SET <- 5; source("analysis/coffee_divide_analysis.R")`.
+## Supplemental: `supplemental/00_download_sources.py`
 
-The added city areas and their counties are listed in `EXTRA_AREAS` in the script; `zip_lookup.csv` itself is unchanged.
+Downloads the datasets for the dropped store-price question (Drive Thru Index, BEA cost of living, minimum wage, extra Census tables, OpenStreetMap competitors). Uses `requirements.txt`:
 
-What it does: matches stores to ZIP neighborhoods and writes the cleaned files. It also runs earlier checks that are not class methods and are not in the deck: chi-square tests, logistic regressions with ZIP-clustered errors, robustness checks, stores per 100k residents, a positioning index, distance to the nearest Starbucks, a drive-thru model and a Poisson model of expected Dunkin' stores per ZIP. Output: `results_log.txt` (every table as printed), `fig1`-`fig5` charts, `table_*.csv` and the cleaned `data_*.csv` files.
+```
+python -m venv .venv
+.venv/Scripts/pip install -r requirements.txt
+.venv/Scripts/python analysis/supplemental/00_download_sources.py
+```

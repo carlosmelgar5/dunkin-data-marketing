@@ -1,68 +1,39 @@
 # Data sources
 
-Research question: **Does Dunkin' have a stronger presence relative to Starbucks in lower-income neighborhoods, and what does that say about each brand's segmentation and positioning?** (Team decision 2026-12-11: the project uses Sairaj's dataset, #14. The earlier store-price question and its store scrape, #1-2, were dropped.)
+Citation links for every dataset in the repo. Variable definitions and how the final data was built: [`data_description.md`](data_description.md).
 
-Raw data is split by teammate: Patrick's datasets (#3-12) are in `data/raw/patrick/`, Sairaj's (#14) in `data/raw/sairaj/`. Paths in the table are relative to the owner's folder. Sairaj's results are re-created in R with `analysis/coffee_divide_analysis.R` (see `analysis/README.md`). Patrick's are optional extra context and are re-created with:
+## Used in the final analysis
 
-```
-.venv/Scripts/python analysis/00_download_sources.py
-```
+| Dataset | What it gives us | Level | File | Link |
+|---|---|---|---|---|
+| All The Places, spiders `dunkin_us` and `starbucks_us` (weekly run of 2026-11-28, CC0) | Every U.S. Dunkin' and Starbucks store: address, ZIP, location, drive-thru tag, Starbucks ownership | Store | `data/raw/alltheplaces/` | https://alltheplaces.xyz/ |
+| U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates | Median household income, population, transit commuting | ZIP (ZCTA) | `data/raw/census_acs/` | https://api.census.gov/data/2024/acs/acs5 |
+| U.S. Census Bureau, 2024 Gazetteer files | Land area, for population density | ZIP (ZCTA) | `data/raw/census_gazetteer/` | https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html |
+| `zipcodes` Python package 3.0.1 (USPS ZIP list) | ZIP to county, to define the city areas | ZIP | `data/raw/zip_lookup/` | https://github.com/seanpianka/zipcodes |
+| Starbucks, Q3 fiscal 2026 earnings release (July 2026) | U.S. store count (16,933), to check our data's coverage | Company | not a file | https://investor.starbucks.com/news/financial-releases/news-details/2026/Starbucks-Reports-Q3-Fiscal-Year-2026-Results/default.aspx |
 
-Where both had the same data, Sairaj's copy is kept: Dunkin' and Starbucks locations (All The Places, not OpenStreetMap) and ZIP-level income, population and commuting (`sairaj/census_acs/acs5_2024_zcta.json`, not Census tables B19013, B01003 and B08301).
+**Citations as they appear in the deck:**
 
-## Summary table
+- All The Places, store locations, weekly run of Nov 28, 2026 (CC0). alltheplaces.xyz
+- U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, by ZIP Code Tabulation Area. api.census.gov/data/2024/acs/acs5
+- U.S. Census Bureau, 2024 Gazetteer files. census.gov/geographies/reference-files
 
-| # | Dataset | What it gives us | Level | File(s) in `data/raw/<owner>/` | Downloaded | Link for citation |
-|---|---|---|---|---|---|---|
-| 1 | ~~Drive Thru Index: Dunkin' store pages~~ | Dropped 2026-12-11 before the scrape finished; not in the repo | | | | |
-| 2 | ~~Drive Thru Index: city pages~~ | Dropped 2026-12-11 before the scrape finished; not in the repo | | | | |
-| 3 | Drive Thru Index: cities.csv | Each city's overall fast-food price index and the typical price of ~150 chains there (local market price level, competitor presence) | City (4,895) | `drivethruindex/cities.csv` | 2026-12-10 | https://drivethruindex.com/data/cities.csv |
-| 4 | Drive Thru Index: states.csv | Same, by state | State | `drivethruindex/states.csv` | 2026-12-10 | https://drivethruindex.com/data/states.csv |
-| 5 | Drive Thru Index: history.csv | Daily typical price and index by state and brand since 2026-09-30 | State x day | `drivethruindex/history.csv` | 2026-12-10 | https://drivethruindex.com/data/history.csv |
-| 6 | U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates | Median age, per capita income, median rent, median home value, poverty, education, employment (population, median household income and commuting are in #14) | ZIP (ZCTA), city/place, town (county subdivision), county, state | `census_acs/acs5y2024_<table>.csv` | 2026-12-10 | https://www.census.gov/programs-surveys/acs/data/summary-file.html |
-| 7 | U.S. Census Bureau, 2024 Gazetteer files | Land area (for population density) and centroid lat/long | ZIP, place, town, county | `census_gazetteer/2024_Gaz_*_national.txt` | 2026-12-10 | https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html |
-| 8 | U.S. Bureau of Economic Analysis, Regional Price Parities | Cost of living vs. U.S. average (100), all items, goods, housing, other services; 2008-2025 | State, metro area | `bea_rpp/SARPP_STATE_2008_2025.csv`, `bea_rpp/MARPP_MSA_2008_2025.csv` | 2026-12-10 | https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area |
-| 9 | U.S. Department of Labor, State Minimum Wage Laws (updated 2026-11-05) | Current state minimum wage (labor cost) | State | `minimum_wage/dol_state_minimum_wage_2026-11-05.csv` | 2026-12-10 | https://www.dol.gov/agencies/whd/minimum-wage/state |
-| 10 | California Dept. of Industrial Relations, Fast Food Minimum Wage FAQ | $20.00/hr for limited-service chains with 60+ U.S. locations since 2024-04-01 (AB 1228); airport, hotel and some other venues exempt | California | not a file; apply as a rule in cleaning | 2026-12-10 | https://www.dir.ca.gov/dlse/Fast-Food-Minimum-Wage-FAQ.htm |
-| 11 | Vaghul & Zipperer, historical U.S. minimum wage data | State and city minimum wage history (through 2022-2023 only; use for history, not current rates) | State, city | `minimum_wage/*_Changes.xlsx` | 2026-12-10 | https://github.com/benzipperer/historicalminwage |
-| 12 | OpenStreetMap via Overpass API | Locations of Tim Hortons, Krispy Kreme, Dutch Bros (other coffee and donut competitors). Dunkin' and Starbucks are in #14 | Point | `osm/osm_<brand>_us.csv` | 2026-12-10 | https://www.openstreetmap.org/copyright (data © OpenStreetMap contributors, ODbL) |
-| 13 | Pilot file (ChatGPT-assembled from Drive Thru Index city pages) | 466 coffee prices in 5 cities; dropped with the store-price question | Store | not copied; kept outside the repo | 2026-12-08 | https://drivethruindex.com/prices/massachusetts/boston (and the other 4 city pages) |
-| 14 | **Sairaj:** Dunkin' vs. Starbucks neighborhood study (All The Places store locations, weekly run of 2026-11-28, CC0; Census ACS 2020-2024 by ZIP) | 3,240 Dunkin' and Starbucks stores with drive-thru flag and Starbucks ownership, 846 ZIPs with income and transit use, plus his statistical tests. Variables and definitions: `docs/coffee_divide_data_description.md` | Store, ZIP; 5 metros (Boston, NYC, Chicago, Miami, LA); the R script can extend to 10 (adds Philadelphia, DC, Atlanta, Tampa, Detroit: 4,307 stores, 1,295 ZIPs, see `data/cleaned/`) | `Dunkin vs Starbucks Data.xlsx`, `Dunkin vs Starbucks Neighborhoods.csv`; raw inputs `alltheplaces/*.geojson`, `census_acs/acs5_2024_zcta.json`, `zip_lookup/zip_lookup.csv` | 2026-12-10 (corrected version) | https://alltheplaces.xyz/ |
+**Existing analysis at the source (academic integrity):** All The Places and the Census publish raw data only, with no analysis of this question, so all analysis in this project is our own.
 
-## Citation lines for the last slide
+## Supplemental: store-price research (not used in the final analysis)
 
-Sources used in the analysis:
+Gathered for the team's first research question, which local economic and competitive factors explain Dunkin' store price differences. Dropped on 2026-12-11. Files are in `data/supplemental/price_research/`; re-create them with `analysis/supplemental/00_download_sources.py`.
 
-- All The Places (https://alltheplaces.xyz/), store locations run of 2026-11-28, CC0.
-- U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, by ZIP Code Tabulation Area.
+| Dataset | What it gives | Level | Folder | Link |
+|---|---|---|---|---|
+| Drive Thru Index: city, state and daily history files | Fast-food price index and typical prices of about 150 chains | City, state, state × day | `drivethruindex/` | https://drivethruindex.com/data/cities.csv (also `states.csv`, `history.csv`) |
+| U.S. Census Bureau, ACS 2020-2024 5-year summary file tables | Median age, per capita income, rent, home value, poverty, education, employment | ZIP, place, county subdivision, county, state | `census_acs/` | https://www.census.gov/programs-surveys/acs/data/summary-file.html |
+| U.S. Census Bureau, 2024 Gazetteer files | Land area and centroids for places, county subdivisions and counties | Place, county | `census_gazetteer/` | https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html |
+| U.S. Bureau of Economic Analysis, Regional Price Parities | Cost of living vs. U.S. average, 2008-2025 | State, metro area | `bea_rpp/` | https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area |
+| U.S. Department of Labor, State Minimum Wage Laws (updated 2026-11-05) | Current state minimum wage | State | `minimum_wage/` | https://www.dol.gov/agencies/whd/minimum-wage/state |
+| Vaghul & Zipperer, historical U.S. minimum wage data | State and local minimum wage history (through 2022-2023) | State, city | `minimum_wage/` | https://github.com/benzipperer/historicalminwage |
+| OpenStreetMap via Overpass API | Locations of Tim Hortons, Krispy Kreme and Dutch Bros | Point | `osm/` | https://www.openstreetmap.org/copyright (© OpenStreetMap contributors, ODbL) |
 
-Add these only if a slide uses Patrick's extra data:
+Two other items from that phase are not in the repo: a scrape of Drive Thru Index store price pages, stopped unfinished when the idea was dropped, and a ChatGPT-assembled pilot file of 466 coffee prices, set aside because it could not be verified.
 
-- Drive Thru Index (https://drivethruindex.com), prices checked 2026-12-10.
-- U.S. Census Bureau, 2024 Gazetteer Files.
-- U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area.
-- U.S. Department of Labor, Wage and Hour Division, State Minimum Wage Laws (updated November 5, 2026); California DIR, Fast Food Minimum Wage FAQ.
-- © OpenStreetMap contributors, available under the Open Database License.
-
-## Notes on each source
-
-**Drive Thru Index.** Prices are each store's pickup price in Dunkin's own ordering app, checked daily. "Typical" means the median store. The site says figures may be quoted with the citation line above. Only its city, state and daily-history summary files are kept.
-
-**Census ACS (Patrick's).** 5-year estimates are the only ACS product available for small areas such as ZIP codes. Files keep estimates only (margins of error dropped). Tables kept: B01002 median age, B19301 per capita income, B25064 median gross rent, B25077 median home value, B17001 poverty, B15003 education, B23025 employment. They use the same ZCTA codes as Sairaj's file, so they join on ZIP. ZIPs and ZCTAs are close but not identical.
-
-**Minimum wage.** The DOL table lists state rates only. Some cities and counties set higher local minimums (for example New York City, Seattle, Denver, Chicago, the Portland metro); see the DOL page notes for NY and OR. The Vaghul & Zipperer file has local minimums but ends in 2022-2023.
-
-**Revenue.** Store-level sales are not public (Dunkin' is owned by Inspire Brands, a private company). The franchise disclosure document's Item 19 gives only a system-wide average, so revenue is a limitation, not a variable.
-
-## Existing analysis at the source (academic integrity)
-
-All The Places publishes raw store locations only, with no analysis, so nothing in Sairaj's study overlaps with work at the source.
-
-Drive Thru Index already publishes these Dunkin' price findings. If a slide mentions Dunkin' prices, cite them as background, not as our results:
-
-- Medium Original Blend ranges from $2.09 to $4.69 across 10,248 U.S. stores; typical $3.09.
-- Wisconsin is the cheapest state and Hawaii the most expensive (5-item basket).
-- Airport stores charge 20% more than the typical store.
-- Hawaii is 33% pricier than the mainland.
-- Philadelphia has the most bargain stores (117 of 122 in the cheapest fifth).
-- City press notes on the cheapest vs. most expensive store in Detroit, Philadelphia, Las Vegas, Washington DC and Dallas-Fort Worth.
+**Note on Drive Thru Index:** the site publishes its own Dunkin' price findings (for example, a typical medium coffee at $3.09 across 10,248 stores, and airport stores charging about 20% more). Any use of its data would need to cite those as background and run different analyses.

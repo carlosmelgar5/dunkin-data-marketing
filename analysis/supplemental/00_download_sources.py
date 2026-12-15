@@ -1,10 +1,12 @@
-"""Download every external dataset into data/raw/patrick/. Safe to re-run; skips files that exist.
+"""SUPPLEMENTAL. Downloads the extra datasets from the team's first idea, a study of
+Dunkin' store prices (dropped on 2026-12-11 in favor of the store-location study).
+None of these files are used in the final analysis. Safe to re-run; skips files that exist.
 
-Run from the repo root:  .venv/Scripts/python analysis/00_download_sources.py
+Saves to data/supplemental/price_research/. Run from the repo root:
+    .venv/Scripts/python analysis/supplemental/00_download_sources.py
 
-Store locations and the ZIP-level income, population and commuting tables come from
-Sairaj's data in data/raw/sairaj/ (All The Places, Census ACS by ZCTA), so they are not
-downloaded here. Sources and citation links are listed in docs/data_sources.md.
+Store locations and the ZIP-level Census data used in the final analysis are in data/raw/
+and are not downloaded here. Sources and links are in docs/data_sources.md.
 """
 import time
 import zipfile
@@ -12,7 +14,7 @@ from pathlib import Path
 
 import requests
 
-RAW = Path(__file__).resolve().parents[1] / "data" / "raw" / "patrick"
+RAW = Path(__file__).resolve().parents[2] / "data" / "supplemental" / "price_research"
 UA = {"User-Agent": "MKTG6428-student-project (Northeastern University)"}
 
 
@@ -45,7 +47,7 @@ for f in ["cities", "states", "history"]:
 ACS = "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-{}.dat"
 TABLES = {
     # b01003 population, b19013 median household income and b08301 commuting are in
-    # data/raw/sairaj/census_acs/acs5_2024_zcta.json
+    # data/raw/census_acs/acs5_2024_zcta.json
     "b01002": "median age",
     "b19301": "per capita income",
     "b25064": "median gross rent",
@@ -78,7 +80,7 @@ for t in TABLES:
 
 # 3. Census Gazetteer: land area and lat/long for places and county subdivisions
 GAZ = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_{}_national.zip"
-for g in ["place", "cousubs", "zcta", "counties"]:
+for g in ["place", "cousubs", "counties"]:  # the ZCTA file used by the final analysis is in data/raw/census_gazetteer/
     z = get(GAZ.format(g), RAW / "census_gazetteer" / f"2024_Gaz_{g}_national.zip")
     unzip(z)
 
@@ -95,7 +97,7 @@ for f in ["StateMinimumWage_Changes.xlsx", "SubstateMinimumWage_Changes.xlsx",
 
 # 6. Other coffee and donut competitors from OpenStreetMap via the Overpass API
 #    Tim Hortons (Q175106), Krispy Kreme (Q1192805), Dutch Bros (Q5317253).
-#    Dunkin' and Starbucks come from All The Places in data/raw/sairaj/alltheplaces/.
+#    Dunkin' and Starbucks come from All The Places in data/raw/alltheplaces/.
 #    One query per brand to stay under Overpass limits.
 BRANDS = {"dutch_bros": "Q5317253", "tim_hortons": "Q175106", "krispy_kreme": "Q1192805"}
 for name, qid in BRANDS.items():
