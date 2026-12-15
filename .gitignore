@@ -20,5 +20,5 @@ venv/
 ~$*
 
 # Downloaded archives (extracted contents are kept) and partial downloads
-data/raw/**/*.zip
+data/**/*.zip
 *.part

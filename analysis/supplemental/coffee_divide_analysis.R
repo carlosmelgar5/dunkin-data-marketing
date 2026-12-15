@@ -2,29 +2,37 @@
 # The Coffee Divide: Dunkin' vs. Starbucks across neighborhood income
 # MKTG 6428 Data-Driven Marketing - Final group project - Fall 2026
 #
-# This script runs the whole analysis in R:
+# SUPPLEMENTAL. This is the team's first, fuller study. Its data-building steps
+# produce the cleaned files in data/cleaned/, which the final analysis
+# (analysis/simple_analysis.R) uses. Its extra tests (chi-square, logistic
+# regression, Poisson) were robustness checks and are NOT in the final deck or
+# report, which use class methods only.
+#
+# This script:
 #   1. Reads the raw store files (All The Places) and Census ACS income data
-#   2. Matches every store to a ZIP-code neighborhood in 5 city areas
-#   3. Runs every test in the deck: chi-square tests, logistic regressions,
+#   2. Matches every store to a ZIP-code neighborhood in each city area
+#   3. Runs the earlier tests: chi-square tests, logistic regressions,
 #      robustness checks, store density, positioning index, head-to-head
 #      distance, drive-thru model, Poisson "white space" model, LA sizing
-#   4. Saves tables (CSV), charts (PNG) and a results log in outputs/coffee_divide/
-#   5. Checks its key numbers against the numbers on our slides
+#   4. Saves tables (CSV), charts (PNG), a results log and the cleaned data
+#      (data_*.csv) in outputs/supplemental/
+#   5. In 5-city mode, checks its key numbers against the first draft deck
 #
 # How to run (RStudio):
 #   - Double-click dunkin-data-marketing.Rproj in the repo's top folder
 #     (this sets the working folder to the repo root)
-#   - Open analysis/coffee_divide_analysis.R and click "Source"
+#   - Open analysis/supplemental/coffee_divide_analysis.R and click "Source"
 #     (Cmd + Shift + S on a Mac, Ctrl + Shift + S on Windows)
 #   - It takes about 1 minute. Results print in the Console and go to
-#     outputs/coffee_divide/ (5 cities) or outputs/coffee_divide_10cities/ (10 cities).
+#     outputs/supplemental/coffee_divide_10cities/ (10 cities, default) or
+#     outputs/supplemental/coffee_divide_5cities/ (5 cities).
 #     In 5-city mode the log should end with "19 of 19 checks match."
 #
 # Which cities: set CITY_SET in section 0 below.
 #   5  = Boston, New York, Chicago, Miami, Los Angeles (the original study)
 #   10 = the 5 above plus Philadelphia, Washington DC, Atlanta, Tampa, Detroit
 #
-# Input files (all in data/raw/sairaj/):
+# Input files (all in data/raw/):
 #   alltheplaces/dunkin_us.geojson, alltheplaces/starbucks_us.geojson,
 #   census_acs/acs5_2024_zcta.json, zip_lookup/zip_lookup.csv
 # =============================================================================
@@ -68,8 +76,8 @@ EXTRA_AREAS <- data.frame(
 )
 
 # Paths are relative to the repo root (the folder with dunkin-data-marketing.Rproj)
-DATA <- file.path("data", "raw", "sairaj")
-OUT  <- file.path("outputs", if (CITY_SET == 10) "coffee_divide_10cities" else "coffee_divide")
+DATA <- file.path("data", "raw")
+OUT  <- file.path("outputs", "supplemental", if (CITY_SET == 10) "coffee_divide_10cities" else "coffee_divide_5cities")
 if (!dir.exists(DATA)) {
   stop("Can't find ", DATA, ". Open dunkin-data-marketing.Rproj, or run ",
        "setwd() to the repo's top folder, then run this script again.")

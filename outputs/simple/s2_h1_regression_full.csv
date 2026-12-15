@@ -1,0 +1,13 @@
+"","Estimate","Std. Error","t value","Pr(>|t|)"
+"(Intercept)",0.788775,0.01916,41.167514,0
+"income_groupMiddle",-0.063614,0.016648,-3.821094,0.000135
+"income_groupHigh",-0.157613,0.016492,-9.557234,0
+"city_areaNew York",-0.013438,0.022622,-0.59402,0.55253
+"city_areaPhiladelphia",0.023847,0.037464,0.636526,0.524467
+"city_areaWashington DC",-0.337,0.029931,-11.259142,0
+"city_areaChicago",-0.152784,0.023746,-6.434033,0
+"city_areaDetroit",-0.35887,0.036679,-9.784106,0
+"city_areaAtlanta",-0.312911,0.038678,-8.090185,0
+"city_areaTampa",-0.224574,0.03307,-6.790855,0
+"city_areaMiami",-0.391796,0.035939,-10.901763,0
+"city_areaLos Angeles",-0.650314,0.023347,-27.854092,0
